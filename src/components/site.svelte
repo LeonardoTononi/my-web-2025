@@ -1,7 +1,5 @@
 <script>
 	import { onMount } from 'svelte';
-	import displayFont from '@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2?url';
-	import bodyFont from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
 	import { content } from '$lib/content.js';
 	import { revealEmail } from '$lib/email.svelte.js';
 	import { startMotion } from '$lib/motion.js';
@@ -23,12 +21,6 @@
 		return startMotion();
 	});
 </script>
-
-<svelte:head>
-	{#each [displayFont, bodyFont] as href}
-		<link rel="preload" {href} as="font" type="font/woff2" crossorigin="anonymous" />
-	{/each}
-</svelte:head>
 
 <Seo {copy} {lang} />
 <a class="skip" href="#main">{copy.skip}</a>

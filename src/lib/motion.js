@@ -213,3 +213,32 @@ export function startMotion() {
 
 	return cleanup;
 }
+
+/**
+ * Lighter version for the pages without the home page's scroll scenes.
+ * @returns {() => void} cleanup
+ */
+export function startReveal() {
+	const abort = new AbortController();
+	const io = new IntersectionObserver(
+		(entries) =>
+			entries.forEach((e) => {
+				if (e.isIntersecting) e.target.classList.add('is-in');
+			}),
+		{ rootMargin: '0px 0px -8% 0px' }
+	);
+	document.querySelectorAll('[data-r]').forEach((el) => io.observe(el));
+	const glow = new IntersectionObserver(([e]) =>
+		e.target.classList.toggle('is-live', e.isIntersecting)
+	);
+	document.querySelectorAll('.contact-glow').forEach((el) => glow.observe(el));
+	const nav = document.querySelector('#nav');
+	const onScroll = () => nav?.classList.toggle('is-scrolled', scrollY > 24);
+	addEventListener('scroll', onScroll, { passive: true, signal: abort.signal });
+	onScroll();
+	return () => {
+		abort.abort();
+		io.disconnect();
+		glow.disconnect();
+	};
+}

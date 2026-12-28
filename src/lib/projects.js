@@ -1,3 +1,5 @@
+import { paths } from './hotel-vittoria.js';
+
 /**
  * @typedef {{
  *   id: string;
@@ -6,6 +8,7 @@
  *   group: 'own' | 'client';
  *   role?: { it: string; en: string };
  *   hook: { it: string; en: string };
+ *   study?: { it: string; en: string };
  *   description: { it: string; en: string };
  * }} Project
  */
@@ -21,6 +24,7 @@ export const projects = [
 		group: 'own',
 		role: { it: 'Responsabile gestione, finanza e tecnologia', en: 'Manager, CFO and CTO' },
 		url: 'https://hotelvittoriamaderno.it',
+		study: paths,
 		name: 'Hotel Vittoria',
 		hook: {
 			it: 'Chi prenota qui paga meno che su Booking.',
@@ -53,12 +57,12 @@ export const projects = [
 		url: 'https://www.camerio.it',
 		name: 'Camerio',
 		hook: {
-			it: 'Ti dice a quanto vendere ogni camera. Da 25 € al mese.',
-			en: 'It tells you what to charge for every room. From €25 a month.'
+			it: 'Ti consiglia il prezzo giusto per ogni camera. Da 25 € al mese.',
+			en: 'It suggests the right price for every room. From €25 a month.'
 		},
 		description: {
-			it: 'Gestionale per hotel, B&B e appartamenti: propone il prezzo, decidi tu. Zero commissioni sulle prenotazioni. Lista d’attesa per fine stagione 2027.',
-			en: 'Management system for hotels, B&Bs and apartments: it suggests the price, you decide. No commission on bookings. Waitlist for the end of the 2027 season.'
+			it: 'Gestionale per hotel, B&B e appartamenti. Un algoritmo intelligente legge la domanda e propone, tu decidi. Lista d’attesa per fine stagione 2027.',
+			en: 'Management system for hotels, B&Bs and apartments. A smart algorithm reads demand and proposes, you decide. Waitlist for the end of the 2027 season.'
 		}
 	},
 	{
