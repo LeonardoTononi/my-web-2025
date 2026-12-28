@@ -24,7 +24,10 @@ export const content = {
 		other: { lang: 'en', path: '/en/', short: 'EN', label: 'English' },
 		hero: {
 			seeWork: 'Guarda i lavori',
-			lines: ['Aiuto le piccole attività a stare al passo.', 'Con siti su misura e AI.'],
+			lines: [
+				'Aiuto le piccole attività a\u00a0stare al\u00a0passo.',
+				'Con siti su\u00a0misura e\u00a0AI.'
+			],
 			lede: 'Sono Leonardo Tononi. Seguo gestione, finanza e tecnologia di due strutture sul Lago di Garda e ho fondato Camerio, un gestionale per hotel. Costruisco siti e ti aiuto a inserire l’AI nei sistemi che usi ogni giorno in azienda.'
 		},
 		work: {
@@ -116,7 +119,7 @@ export const content = {
 				},
 				{
 					label: 'Di nuovo poker.',
-					text: 'Nel 2025 sono tornato a giocare per circa un anno, in giro per l’Europa e a Las Vegas.'
+					text: 'Nel 2025 sono tornato a giocare per circa un anno, in giro per l’Europa e a Las Vegas. Nel frattempo ho progettato Camerio e ho rifatto la presenza online delle aziende di famiglia, Hotel Vittoria e Borgo Antico.'
 				},
 				{
 					label: 'Adesso.',
@@ -244,7 +247,7 @@ export const content = {
 				},
 				{
 					label: 'Poker again.',
-					text: 'In 2025 I went back to playing for about a year, around Europe and in Las Vegas.'
+					text: 'In 2025 I went back to playing for about a year, around Europe and in Las Vegas. Meanwhile I designed Camerio and rebuilt the online presence of the family businesses, Hotel Vittoria and Borgo Antico.'
 				},
 				{
 					label: 'Now.',
