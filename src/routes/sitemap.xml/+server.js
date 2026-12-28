@@ -1,9 +1,9 @@
 import { content, siteUrl } from '$lib/content.js';
-import { paths } from '$lib/hotel-vittoria.js';
+import { paths as hotelVittoria } from '$lib/hotel-vittoria.js';
 
 export const prerender = true;
 
-const pages = [{ it: content.it.path, en: content.en.path }, paths];
+const pages = [{ it: content.it.path, en: content.en.path }, hotelVittoria];
 
 export function GET() {
 	const urls = pages.flatMap((page) =>

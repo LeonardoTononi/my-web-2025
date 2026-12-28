@@ -1,5 +1,6 @@
 <script>
+	import { hotelVittoria } from '$lib/hotel-vittoria.js';
 	import CaseStudy from '../../../components/case-study.svelte';
 </script>
 
-<CaseStudy lang="it" />
+<CaseStudy study={hotelVittoria} lang="it" />
