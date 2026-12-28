@@ -15,8 +15,8 @@
 	const sito = byId('sitochefunziona');
 	const camerio = byId('camerio');
 	const joaquina = byId('joaquina');
-	const side = '(min-width: 761px) 44vw, 250px';
-	const phone = '(min-width: 761px) 13vw, 120px';
+	const side = '44vw';
+	const phone = '(min-width: 761px) 13vw, (min-width: 460px) 180px, 39vw';
 </script>
 
 <section class="hero" id="top">
@@ -35,21 +35,20 @@
 	</div>
 	<div class="cluster-wrap" aria-hidden="true">
 		<div class="aurora"></div>
+		<!-- Phones only on small screens. What one layout hides is lazy, so it is never downloaded there. -->
 		<div class="cluster" id="cluster">
 			<div class="cluster-inner">
 				<div class="c-item c-left">
-					<Device project={borgo} kind="desktop" sizes={side} eager />
+					<Device project={borgo} kind="desktop" sizes={side} />
 				</div>
 				<div class="c-item c-right">
-					<Device project={sito} kind="desktop" sizes={side} eager />
+					<Device project={sito} kind="desktop" sizes={side} />
 				</div>
 				<div class="c-item c-center">
-					<Device
-						project={hotel}
-						kind="desktop"
-						sizes="(min-width: 1320px) 792px, (min-width: 761px) 60vw, 336px"
-						eager
-					/>
+					<Device project={hotel} kind="desktop" sizes="(min-width: 1320px) 792px, 60vw" />
+				</div>
+				<div class="c-item c-phone-c">
+					<Device project={hotel} kind="mobile" sizes="(min-width: 460px) 220px, 48vw" />
 				</div>
 				<div class="c-item c-phone-l">
 					<Device project={camerio} kind="mobile" sizes={phone} eager />

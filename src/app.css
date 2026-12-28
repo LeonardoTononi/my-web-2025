@@ -478,6 +478,9 @@ h1 span {
 	transform: translate3d(calc(var(--u) * 37 + var(--p) * var(--u) * 6), 0, calc(var(--u) * -12))
 		rotateY(calc(-26deg + var(--p) * 14deg));
 }
+.c-phone-c {
+	display: none;
+}
 .c-phone-l,
 .c-phone-r {
 	width: calc(var(--u) * 12.5);
@@ -512,6 +515,9 @@ h1 span {
 }
 .js .c-right {
 	animation-delay: 0.22s;
+}
+.js .c-phone-c {
+	animation-delay: 0.05s;
 }
 .js .c-phone-l {
 	animation-delay: 0.34s;
@@ -1623,32 +1629,35 @@ h2 {
 		max-width: 320px;
 		margin: 26px auto 0;
 	}
+	/* Three phones in a fan: Hotel Vittoria in front, the other two behind it */
 	.cluster {
-		--u: 5.6px;
-		height: calc(var(--u) * 56);
+		--u: min(1.436vw, 6.6px);
+		height: calc(var(--u) * 74);
+	}
+	.c-left,
+	.c-right,
+	.c-center {
+		display: none;
+	}
+	.c-phone-c {
+		display: block;
+		width: calc(var(--u) * 33);
+		margin-left: calc(var(--u) * -16.5);
+		transform: translate3d(0, calc(var(--p) * var(--u) * -2), calc(var(--u) * 2));
 	}
 	.c-phone-l,
 	.c-phone-r {
-		width: calc(var(--u) * 21);
-		margin-left: calc(var(--u) * -10.5);
+		top: calc(var(--u) * 6.5);
+		width: calc(var(--u) * 27);
+		margin-left: calc(var(--u) * -13.5);
 	}
 	.c-phone-l {
-		top: calc(var(--u) * 12);
-		transform: translate3d(
-				calc(var(--u) * -19 - var(--p) * var(--u) * 3),
-				calc(var(--p) * var(--u) * -4),
-				calc(var(--u) * 8)
-			)
-			rotate(calc(-6deg + var(--p) * 6deg));
+		transform: translate3d(calc(var(--u) * -17.5 - var(--p) * var(--u) * 1.5), 0, 0)
+			rotate(calc(-8deg + var(--p) * 4deg));
 	}
 	.c-phone-r {
-		top: calc(var(--u) * 17);
-		transform: translate3d(
-				calc(var(--u) * 19 + var(--p) * var(--u) * 3),
-				calc(var(--p) * var(--u) * -7),
-				calc(var(--u) * 10)
-			)
-			rotate(calc(6deg - var(--p) * 6deg));
+		transform: translate3d(calc(var(--u) * 17.5 + var(--p) * var(--u) * 1.5), 0, 0)
+			rotate(calc(8deg - var(--p) * 4deg));
 	}
 	.aurora {
 		filter: blur(34px);
