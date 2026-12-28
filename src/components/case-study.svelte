@@ -37,7 +37,9 @@
 			<div class="study-intro">
 				<a class="study-back" href="{copy.path}#work">{t.all}</a>
 				<p class="study-name">{project.name}</p>
-				<h1>{t.heading}</h1>
+				<h1>
+					{#each t.heading.split(/(?<=\.) /) as sentence}<span>{sentence}{' '}</span>{/each}
+				</h1>
 				<p>{t.lede}</p>
 				<a class="btn btn-white" href={project.url} target="_blank" rel="noopener">
 					{t.visit}
@@ -70,56 +72,58 @@
 		</section>
 	{/if}
 
-	<section class="wrap study-block">
-		<div class="study-text" data-r>
-			<h2>{t.before.title}</h2>
-			<p>{t.before.text}</p>
-		</div>
-		{#if study.slider}
-			<div class="compare-wide">
-				<div class="compare" style="--pos:{pos}%" data-r>
-					<img
-						src="{img}-after-1600.webp"
-						srcset="{img}-after-800.webp 800w, {img}-after-1600.webp 1600w"
-						sizes="(min-width: 1320px) 1240px, 94vw"
-						alt={t.before.nowAlt}
-						width="1600"
-						height="1000"
-						loading="lazy"
-					/>
-					<img
-						class="compare-old"
-						src="{img}-before-1600.webp"
-						srcset="{img}-before-800.webp 800w, {img}-before-1600.webp 1600w"
-						sizes="(min-width: 1320px) 1240px, 94vw"
-						alt={t.before.oldAlt}
-						width="1600"
-						height="1000"
-						loading="lazy"
-					/>
-					<input type="range" min="0" max="100" bind:value={pos} aria-label={t.before.slider} />
-					<span class="compare-line" aria-hidden="true"><i></i></span>
-				</div>
-				<p class="compare-labels" aria-hidden="true">
-					<span>{t.before.old}</span><span>{t.before.now}</span>
-				</p>
+	{#if t.before && pair}
+		<section class="wrap study-block">
+			<div class="study-text" data-r>
+				<h2>{t.before.title}</h2>
+				<p>{t.before.text}</p>
 			</div>
-		{/if}
-		<div class="pair" class:is-narrow={study.slider}>
-			{#each [{ kind: 'before', alt: t.before.oldAlt, label: t.before.old, size: pair.before }, { kind: 'after', alt: t.before.nowAlt, label: t.before.now, size: pair.after }] as side}
-				<figure>
-					<figcaption>{side.label}</figcaption>
-					<img
-						src="{img}-pair-{side.kind}.webp"
-						alt={side.alt}
-						width={side.size[0]}
-						height={side.size[1]}
-						loading="lazy"
-					/>
-				</figure>
-			{/each}
-		</div>
-	</section>
+			{#if study.slider}
+				<div class="compare-wide">
+					<div class="compare" style="--pos:{pos}%" data-r>
+						<img
+							src="{img}-after-1600.webp"
+							srcset="{img}-after-800.webp 800w, {img}-after-1600.webp 1600w"
+							sizes="(min-width: 1320px) 1240px, 94vw"
+							alt={t.before.nowAlt}
+							width="1600"
+							height="1000"
+							loading="lazy"
+						/>
+						<img
+							class="compare-old"
+							src="{img}-before-1600.webp"
+							srcset="{img}-before-800.webp 800w, {img}-before-1600.webp 1600w"
+							sizes="(min-width: 1320px) 1240px, 94vw"
+							alt={t.before.oldAlt}
+							width="1600"
+							height="1000"
+							loading="lazy"
+						/>
+						<input type="range" min="0" max="100" bind:value={pos} aria-label={t.before.slider} />
+						<span class="compare-line" aria-hidden="true"><i></i></span>
+					</div>
+					<p class="compare-labels" aria-hidden="true">
+						<span>{t.before.old}</span><span>{t.before.now}</span>
+					</p>
+				</div>
+			{/if}
+			<div class="pair" class:is-narrow={study.slider}>
+				{#each [{ kind: 'before', alt: t.before.oldAlt, label: t.before.old, size: pair.before }, { kind: 'after', alt: t.before.nowAlt, label: t.before.now, size: pair.after }] as side}
+					<figure>
+						<figcaption>{side.label}</figcaption>
+						<img
+							src="{img}-pair-{side.kind}.webp"
+							alt={side.alt}
+							width={side.size[0]}
+							height={side.size[1]}
+							loading="lazy"
+						/>
+					</figure>
+				{/each}
+			</div>
+		</section>
+	{/if}
 
 	<section class="wrap study-block">
 		<div class="study-text" data-r>
@@ -157,7 +161,7 @@
 		</ul>
 	</section>
 
-	{#if t.found}
+	{#if t.found && study.foundMobile}
 		<section class="wrap study-block">
 			<div class="study-text" data-r>
 				<h2>{t.found.title}</h2>
@@ -167,13 +171,13 @@
 				<picture>
 					<source
 						media="(max-width: 760px)"
-						srcset="{img}-events-mobile-780.webp"
-						width="780"
-						height="1180"
+						srcset="{img}-found-mobile.webp"
+						width={study.foundMobile[0]}
+						height={study.foundMobile[1]}
 					/>
 					<img
-						src="{img}-events-1000.webp"
-						srcset="{img}-events-1000.webp 1000w, {img}-events-1920.webp 1920w"
+						src="{img}-found-1000.webp"
+						srcset="{img}-found-1000.webp 1000w, {img}-found-1920.webp 1920w"
 						sizes="(min-width: 1320px) 1240px, 94vw"
 						alt={t.found.alt}
 						width="1920"

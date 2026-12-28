@@ -1,4 +1,5 @@
 import { paths as hotelVittoria } from './hotel-vittoria.js';
+import { paths as joaquina } from './joaquina.js';
 
 /**
  * @typedef {{
@@ -9,6 +10,7 @@ import { paths as hotelVittoria } from './hotel-vittoria.js';
  *   role?: { it: string; en: string };
  *   hook: { it: string; en: string };
  *   study?: { it: string; en: string };
+ *   fromScratch?: boolean;
  *   description: { it: string; en: string };
  * }} Project
  */
@@ -112,14 +114,16 @@ export const projects = [
 		id: 'joaquina',
 		group: 'client',
 		url: 'https://joaquinatrainer.com',
+		study: joaquina,
+		fromScratch: true,
 		name: 'Joaquina Trainer',
 		hook: {
-			it: 'Prezzi chiari. Per iniziare basta un WhatsApp.',
-			en: 'Clear prices. One WhatsApp to get started.'
+			it: 'I clienti la trovano anche su ChatGPT.',
+			en: 'Clients find her on ChatGPT too.'
 		},
 		description: {
-			it: 'Personal trainer a Barcellona.',
-			en: 'Personal trainer in Barcelona.'
+			it: 'Personal trainer a Barcellona. Prezzi chiari, e per iniziare basta un WhatsApp.',
+			en: 'Personal trainer in Barcelona. Clear prices, and one WhatsApp to get started.'
 		}
 	}
 ];

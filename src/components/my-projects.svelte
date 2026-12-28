@@ -22,7 +22,9 @@
 		</p>
 		<p>{project.description[lang]}</p>
 		{#if project.study}
-			<a class="btn btn-white" href={project.study[lang]}>{copy.work.study}</a>
+			<a class="btn btn-white" href={project.study[lang]}
+				>{project.fromScratch ? copy.work.studyNew : copy.work.study}</a
+			>
 			<!-- Small cards keep one action, so the buttons line up across the row -->{#if big}
 				<a class="stage-link" href={project.url} target="_blank" rel="noopener">
 					{domain(project.url)}<Icon name="arrow" />
