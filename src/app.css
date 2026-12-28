@@ -612,7 +612,9 @@ h2 {
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 8px;
-	margin-top: 28px;
+	/* Breaks after his own four companies on wide screens */
+	max-width: 780px;
+	margin: 28px auto 0;
 }
 .jump a {
 	display: inline-flex;
@@ -889,6 +891,28 @@ h2 {
 	right: auto;
 	bottom: -26px;
 	width: 27%;
+}
+/* Buttons line up across the row, whatever the length of the text */
+@media (min-width: 1001px) {
+	.case .stage-copy {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.case .chips {
+		margin-top: auto;
+		padding-top: 16px;
+	}
+	.case .stage-devices {
+		margin-top: 0;
+	}
+}
+@media (min-width: 1001px) and (max-width: 1120px) {
+	.case .stage-copy .btn {
+		padding-inline: 13px;
+		font-size: 14px;
+	}
 }
 @media (max-width: 1000px) {
 	.cases {
@@ -1825,6 +1849,8 @@ h2 {
 }
 .i-check {
 	stroke-dasharray: 1;
+}
+.copy.is-done .i-check {
 	animation: draw 0.35s 0.05s var(--out) backwards;
 }
 @keyframes draw {
@@ -1850,20 +1876,24 @@ h2 {
 .btn:focus-visible .i-arrow {
 	animation: fly 0.5s var(--out);
 }
-.copy-label {
-	display: grid;
+.copy {
+	display: inline-grid;
 }
-.copy-label span {
+.copy-state {
 	grid-area: 1 / 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
 	transition:
 		transform 0.35s var(--out),
 		opacity 0.2s;
 }
-.copy-label span[aria-hidden='true'] {
+.copy-state[aria-hidden='true'] {
 	opacity: 0;
 	transform: translateY(45%);
 }
-.copy-label span:first-child[aria-hidden='true'] {
+.copy-state:first-child[aria-hidden='true'] {
 	transform: translateY(-45%);
 }
 .nav-links a,
@@ -2034,6 +2064,53 @@ h2 {
 	.ask-q,
 	.ask-a,
 	.ask-site {
+		padding-inline: 14px;
+	}
+}
+
+/* Links from the menu land with the heading just below it */
+.work {
+	scroll-margin-top: calc(24px - clamp(40px, 7vw, 96px));
+}
+.ai,
+.story,
+.contact {
+	scroll-margin-top: calc(24px - clamp(96px, 13vw, 180px));
+}
+
+/* Touch: every target is at least 44px tall, also where it looks smaller */
+.lang a,
+.nav-cta {
+	position: relative;
+}
+.lang a::after,
+.nav-cta::after {
+	content: '';
+	position: absolute;
+	inset: -6px 0;
+}
+.mail-link {
+	min-height: 44px;
+}
+@media (max-width: 760px) {
+	.jump a,
+	.copy,
+	.stage-copy .btn,
+	.contact-more .btn {
+		min-height: 44px;
+	}
+	.copy {
+		min-width: 44px;
+	}
+	.lede {
+		text-wrap: balance;
+	}
+	.case {
+		scroll-margin-top: 0;
+	}
+}
+@media (max-width: 380px) {
+	.nav-links a {
 		padding-inline: 14px;
 	}
 }

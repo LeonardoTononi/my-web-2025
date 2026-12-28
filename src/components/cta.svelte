@@ -42,12 +42,13 @@
 			<div class="mailbar">
 				<a class="mail-link" href={email.href}><Icon name="mail" /><span>{email.text}</span></a>
 				<button class="btn btn-ink copy" class:is-done={copied} type="button" onclick={copyEmail}>
-					<Icon name={copied ? 'check' : 'copy'} />
-					<!-- Both labels share one cell, so the button never changes width -->
-					<span class="copy-label">
-						<span aria-hidden={copied}>{copy.contact.copy}</span>
-						<span aria-hidden={!copied}>{copy.contact.copied}</span>
-					</span>
+					<!-- Both states share one cell, so the button never changes width -->
+					<span class="copy-state" aria-hidden={copied}
+						><Icon name="copy" /><span class="copy-label">{copy.contact.copy}</span></span
+					>
+					<span class="copy-state" aria-hidden={!copied}
+						><Icon name="check" /><span class="copy-label">{copy.contact.copied}</span></span
+					>
 				</button>
 			</div>
 			<p class="sr-only" aria-live="polite">{copied ? copy.contact.copiedStatus : ''}</p>
