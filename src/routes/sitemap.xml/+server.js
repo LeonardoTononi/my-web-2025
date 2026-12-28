@@ -1,18 +1,21 @@
-import { siteUrl } from '$lib/content.js';
+import { content, siteUrl } from '$lib/content.js';
+import { paths } from '$lib/hotel-vittoria.js';
 
 export const prerender = true;
 
-const alternates = `
-		<xhtml:link rel="alternate" hreflang="it" href="${siteUrl}/"/>
-		<xhtml:link rel="alternate" hreflang="en" href="${siteUrl}/en/"/>
-		<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/"/>`;
+const pages = [{ it: content.it.path, en: content.en.path }, paths];
 
 export function GET() {
-	const urls = ['/', '/en/'].map(
-		(path) => `
+	const urls = pages.flatMap((page) =>
+		[page.it, page.en].map(
+			(path) => `
 	<url>
-		<loc>${siteUrl}${path}</loc>${alternates}
+		<loc>${siteUrl}${path}</loc>
+		<xhtml:link rel="alternate" hreflang="it" href="${siteUrl}${page.it}"/>
+		<xhtml:link rel="alternate" hreflang="en" href="${siteUrl}${page.en}"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${page.it}"/>
 	</url>`
+		)
 	);
 
 	return new Response(

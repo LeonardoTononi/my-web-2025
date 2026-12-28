@@ -21,10 +21,17 @@
 			{#each project.hook[lang].split(/(?<=\.) /) as sentence}<span>{sentence}{' '}</span>{/each}
 		</p>
 		<p>{project.description[lang]}</p>
-		<a class="btn btn-white" href={project.url} target="_blank" rel="noopener">
-			{copy.work.open}
-			{domain(project.url)}<Icon name="arrow" />
-		</a>
+		{#if project.study}
+			<a class="btn btn-white" href={project.study[lang]}>{copy.work.study}</a>
+			<a class="stage-link" href={project.url} target="_blank" rel="noopener">
+				{domain(project.url)}<Icon name="arrow" />
+			</a>
+		{:else}
+			<a class="btn btn-white" href={project.url} target="_blank" rel="noopener">
+				{copy.work.open}
+				{domain(project.url)}<Icon name="arrow" />
+			</a>
+		{/if}
 	</div>
 	<a
 		class="stage-devices"

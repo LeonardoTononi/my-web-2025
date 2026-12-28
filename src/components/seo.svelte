@@ -1,10 +1,16 @@
 <script>
 	import { content, instagram, linkedin, siteUrl } from '$lib/content.js';
 
-	/** @type {{ copy: import('$lib/content.js').Copy; lang: import('$lib/content.js').Lang }} */
-	let { copy, lang } = $props();
+	/** @type {{ copy: import('$lib/content.js').Copy; lang: import('$lib/content.js').Lang; paths?: { it: string; en: string }; title?: string; description?: string }} */
+	let {
+		copy,
+		lang,
+		paths = { it: content.it.path, en: content.en.path },
+		title = copy.title,
+		description = copy.description
+	} = $props();
 
-	const url = $derived(siteUrl + copy.path);
+	const url = $derived(siteUrl + paths[lang]);
 	const image = $derived(`${siteUrl}/og-${lang}.png`);
 	const jsonLd = $derived(
 		JSON.stringify({
@@ -33,16 +39,16 @@
 </script>
 
 <svelte:head>
-	<title>{copy.title}</title>
-	<meta name="description" content={copy.description} />
+	<title>{title}</title>
+	<meta name="description" content={description} />
 	<link rel="canonical" href={url} />
-	<link rel="alternate" hreflang="it" href={siteUrl + content.it.path} />
-	<link rel="alternate" hreflang="en" href={siteUrl + content.en.path} />
-	<link rel="alternate" hreflang="x-default" href={siteUrl + content.it.path} />
+	<link rel="alternate" hreflang="it" href={siteUrl + paths.it} />
+	<link rel="alternate" hreflang="en" href={siteUrl + paths.en} />
+	<link rel="alternate" hreflang="x-default" href={siteUrl + paths.it} />
 
 	<meta property="og:site_name" content="Leonardo Tononi" />
-	<meta property="og:title" content={copy.title} />
-	<meta property="og:description" content={copy.description} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={url} />
 	<meta property="og:image" content={image} />

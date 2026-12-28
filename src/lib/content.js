@@ -33,6 +33,7 @@ export const content = {
 		work: {
 			jump: 'Vai a un progetto',
 			open: 'Apri',
+			study: 'Guarda com’è cambiato',
 			desktopAlt: 'Home page di {name} su computer',
 			mobileAlt: 'Home page di {name} su telefono',
 			title: 'Lavori',
@@ -160,6 +161,7 @@ export const content = {
 		work: {
 			jump: 'Go to a project',
 			open: 'Open',
+			study: 'See what changed',
 			desktopAlt: '{name} home page on a computer',
 			mobileAlt: '{name} home page on a phone',
 			title: 'Work',
