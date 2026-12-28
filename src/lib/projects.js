@@ -1,4 +1,4 @@
-import { paths } from './hotel-vittoria.js';
+import { paths as hotelVittoria } from './hotel-vittoria.js';
 
 /**
  * @typedef {{
@@ -24,11 +24,11 @@ export const projects = [
 		group: 'own',
 		role: { it: 'Responsabile gestione, finanza e tecnologia', en: 'Manager, CFO and CTO' },
 		url: 'https://hotelvittoriamaderno.it',
-		study: paths,
+		study: hotelVittoria,
 		name: 'Hotel Vittoria',
 		hook: {
-			it: 'Chi prenota qui paga meno che su Booking.',
-			en: 'Book here and pay less than on Booking.'
+			it: 'Chi prenota dal sito paga meno che su Booking.',
+			en: 'Book on the hotel’s website and pay less than on Booking.'
 		},
 		description: {
 			it: 'In genere il 10% in meno, e il sito lo dice subito. Hotel 3 stelle a Toscolano Maderno, sul Lago di Garda.',

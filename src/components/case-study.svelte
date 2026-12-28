@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import { content } from '$lib/content.js';
 	import { revealEmail } from '$lib/email.svelte.js';
-	import { paths, study } from '$lib/hotel-vittoria.js';
 	import { startReveal } from '$lib/motion.js';
 	import { domain, projects } from '$lib/projects.js';
 	import Seo from './seo.svelte';
@@ -12,12 +11,14 @@
 	import Footer from './footer.svelte';
 	import Icon from './icon.svelte';
 
-	/** @type {{ lang: import('$lib/content.js').Lang }} */
-	let { lang } = $props();
+	/** @type {{ study: import('$lib/studies.js').Study; lang: import('$lib/content.js').Lang }} */
+	let { study, lang } = $props();
 	const copy = $derived(content[lang]);
 	const t = $derived(study[lang]);
-	const project = projects[0];
-	const img = '/case-studies/hotel-vittoria';
+	const { paths, shot, pair } = $derived(study);
+	const project = $derived(projects.find((p) => p.id === study.id) ?? projects[0]);
+	const img = $derived(`/case-studies/${study.id}`);
+	const other = $derived(projects.find((p) => p.study && p.id !== study.id));
 
 	let pos = $state(50);
 
@@ -62,53 +63,85 @@
 		</div>
 	</header>
 
+	{#if t.why}
+		<section class="wrap study-block study-text" data-r>
+			<h2>{t.why.title}</h2>
+			<p>{t.why.text}</p>
+		</section>
+	{/if}
+
 	<section class="wrap study-block">
 		<div class="study-text" data-r>
 			<h2>{t.before.title}</h2>
 			<p>{t.before.text}</p>
 		</div>
-		<div class="compare" style="--pos:{pos}%" data-r>
-			<img
-				src="{img}-after-1600.webp"
-				srcset="{img}-after-800.webp 800w, {img}-after-1600.webp 1600w"
-				sizes="(min-width: 1320px) 1240px, 94vw"
-				alt={t.before.nowAlt}
-				width="1600"
-				height="1000"
-				loading="lazy"
-			/>
-			<img
-				class="compare-old"
-				src="{img}-before-1600.webp"
-				srcset="{img}-before-800.webp 800w, {img}-before-1600.webp 1600w"
-				sizes="(min-width: 1320px) 1240px, 94vw"
-				alt={t.before.oldAlt}
-				width="1600"
-				height="1000"
-				loading="lazy"
-			/>
-			<input type="range" min="0" max="100" bind:value={pos} aria-label={t.before.slider} />
-			<span class="compare-line" aria-hidden="true"><i></i></span>
+		{#if study.slider}
+			<div class="compare-wide">
+				<div class="compare" style="--pos:{pos}%" data-r>
+					<img
+						src="{img}-after-1600.webp"
+						srcset="{img}-after-800.webp 800w, {img}-after-1600.webp 1600w"
+						sizes="(min-width: 1320px) 1240px, 94vw"
+						alt={t.before.nowAlt}
+						width="1600"
+						height="1000"
+						loading="lazy"
+					/>
+					<img
+						class="compare-old"
+						src="{img}-before-1600.webp"
+						srcset="{img}-before-800.webp 800w, {img}-before-1600.webp 1600w"
+						sizes="(min-width: 1320px) 1240px, 94vw"
+						alt={t.before.oldAlt}
+						width="1600"
+						height="1000"
+						loading="lazy"
+					/>
+					<input type="range" min="0" max="100" bind:value={pos} aria-label={t.before.slider} />
+					<span class="compare-line" aria-hidden="true"><i></i></span>
+				</div>
+				<p class="compare-labels" aria-hidden="true">
+					<span>{t.before.old}</span><span>{t.before.now}</span>
+				</p>
+			</div>
+		{/if}
+		<div class="pair" class:is-narrow={study.slider}>
+			{#each [{ kind: 'before', alt: t.before.oldAlt, label: t.before.old, size: pair.before }, { kind: 'after', alt: t.before.nowAlt, label: t.before.now, size: pair.after }] as side}
+				<figure>
+					<figcaption>{side.label}</figcaption>
+					<img
+						src="{img}-pair-{side.kind}.webp"
+						alt={side.alt}
+						width={side.size[0]}
+						height={side.size[1]}
+						loading="lazy"
+					/>
+				</figure>
+			{/each}
 		</div>
-		<p class="compare-labels" aria-hidden="true">
-			<span>{t.before.old}</span><span>{t.before.now}</span>
-		</p>
 	</section>
 
 	<section class="wrap study-block">
 		<div class="study-text" data-r>
 			<h2>{t.changes.title}</h2>
 		</div>
-		<figure class="study-shot" data-r>
+		<figure class="study-shot" class:is-wide={!shot.mobile} data-r>
 			<picture>
-				<source media="(max-width: 760px)" srcset="{img}-price-596.webp" width="596" height="540" />
+				{#if shot.mobile}
+					<source
+						media="(max-width: 760px)"
+						srcset="{img}-price-{shot.mobile.width}.webp"
+						width={shot.mobile.width}
+						height={shot.mobile.height}
+					/>
+				{/if}
 				<img
-					src="{img}-card-1200.webp"
-					srcset="{img}-card-1200.webp 1200w, {img}-card-2336.webp 2336w"
+					src="{img}-card-{shot.small}.webp"
+					srcset="{img}-card-{shot.small}.webp {shot.small}w, {img}-card-{shot.large}.webp {shot.large}w"
 					sizes="(min-width: 1320px) 1168px, 90vw"
 					alt={t.changes.alt}
-					width="2336"
-					height="548"
+					width={shot.large}
+					height={shot.height}
 					loading="lazy"
 				/>
 			</picture>
@@ -124,8 +157,37 @@
 		</ul>
 	</section>
 
+	{#if t.found}
+		<section class="wrap study-block">
+			<div class="study-text" data-r>
+				<h2>{t.found.title}</h2>
+				<p>{t.found.text}</p>
+			</div>
+			<figure class="study-shot" data-r>
+				<picture>
+					<source
+						media="(max-width: 760px)"
+						srcset="{img}-events-mobile-780.webp"
+						width="780"
+						height="1180"
+					/>
+					<img
+						src="{img}-events-1000.webp"
+						srcset="{img}-events-1000.webp 1000w, {img}-events-1920.webp 1920w"
+						sizes="(min-width: 1320px) 1240px, 94vw"
+						alt={t.found.alt}
+						width="1920"
+						height="1200"
+						loading="lazy"
+					/>
+				</picture>
+				<figcaption>{t.found.caption}</figcaption>
+			</figure>
+		</section>
+	{/if}
+
 	<section class="wrap study-block">
-		<div class="revised" data-r>
+		<div class="revised" class:is-quote={study.quote} data-r>
 			<h2>{t.revised.title}</h2>
 			<dl>
 				<div>
@@ -143,8 +205,20 @@
 
 	<section class="wrap study-block study-text" data-r>
 		<h2>{t.next.title}</h2>
-		<p>{t.next.text}</p>
+		<div>
+			<p>{t.next.text}</p>
+			<a class="btn btn-ghost" href={project.url} target="_blank" rel="noopener">
+				{t.visit}
+				{domain(project.url)}<Icon name="arrow" />
+			</a>
+		</div>
 	</section>
+	<nav class="wrap study-more" aria-label={copy.work.title}>
+		{#if other?.study}
+			<a href={other.study[lang]}>{copy.work.other.replace('{name}', other.name)}</a>
+		{/if}
+		<a href="{copy.path}#work">{t.all}</a>
+	</nav>
 	<Contact {copy} />
 </main>
 <Footer {copy} />
