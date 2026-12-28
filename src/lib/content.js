@@ -32,7 +32,6 @@ export const content = {
 		},
 		work: {
 			jump: 'Vai a un progetto',
-			tech: 'Tecnologie',
 			open: 'Apri',
 			desktopAlt: 'Home page di {name} su computer',
 			mobileAlt: 'Home page di {name} su telefono',
@@ -115,7 +114,7 @@ export const content = {
 				},
 				{
 					label: 'L’agriturismo.',
-					text: 'Per tre o quattro anni io e la mia ragazza abbiamo gestito l’agriturismo di famiglia. Lei era sul posto; io, dalla Slovenia, seguivo finanze, prezzi, PMS e tutto l’online. Nel frattempo programmavo i siti che vedi qui sopra.'
+					text: 'Per tre o quattro anni io e la mia ragazza abbiamo gestito l’agriturismo di famiglia. Lei era sul posto; io, dalla Slovenia, seguivo finanze, prezzi, PMS e tutto l’online. Nel frattempo programmavo i primi siti su misura.'
 				},
 				{
 					label: 'Di nuovo poker.',
@@ -160,7 +159,6 @@ export const content = {
 		},
 		work: {
 			jump: 'Go to a project',
-			tech: 'Technologies',
 			open: 'Open',
 			desktopAlt: '{name} home page on a computer',
 			mobileAlt: '{name} home page on a phone',
@@ -243,7 +241,7 @@ export const content = {
 				},
 				{
 					label: 'The agriturismo.',
-					text: 'For three to four years my girlfriend and I ran the family agriturismo. She was on site; from Slovenia I handled finances, pricing, the PMS and everything online. Meanwhile I was building the websites you see above.'
+					text: 'For three to four years my girlfriend and I ran the family agriturismo. She was on site; from Slovenia I handled finances, pricing, the PMS and everything online. Meanwhile I was building my first custom websites.'
 				},
 				{
 					label: 'Poker again.',
