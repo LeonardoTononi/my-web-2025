@@ -1,66 +1,56 @@
 <script>
-	import { onMount } from 'svelte';
-	import SchemaOrg from './seo-schema.svelte';
-	export let secondaryTitle = '';
-	export let image = '/leo-image.png';
-	export let description =
-		'Leonardo Tononi — ex online poker player, web developer today, studying markets and building toward hospitality. A personal site about who I am and what I ship.';
-	const siteUrl = 'https://leonardotononi.com';
-	const author = 'Leonardo Tononi';
-	const siteLanguage = 'en';
-	const siteTitle = 'Leonardo Tononi — Web Developer';
-	const siteTitleAlt = 'Leonardo Tononi';
-	const keywords =
-		'Leonardo Tononi, web developer, poker player, trader, investor, hospitality, SvelteKit, portfolio';
+	import { content, instagram, linkedin, siteUrl } from '$lib/content.js';
 
-	const schemaOrgProps = {
-		author,
-		siteLanguage,
-		siteTitle,
-		siteTitleAlt,
-		siteUrl,
-		description
-	};
+	/** @type {{ copy: import('$lib/content.js').Copy; lang: import('$lib/content.js').Lang }} */
+	let { copy, lang } = $props();
 
-	let mounted = false;
-
-	onMount(() => {
-		mounted = true;
-	});
+	const url = $derived(siteUrl + copy.path);
+	const image = $derived(`${siteUrl}/og-${lang}.png`);
+	const jsonLd = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@graph': [
+				{
+					'@type': 'Person',
+					'@id': `${siteUrl}/#person`,
+					name: 'Leonardo Tononi',
+					url: siteUrl,
+					jobTitle: 'Web developer',
+					sameAs: [linkedin, instagram]
+				},
+				{
+					'@type': 'WebSite',
+					'@id': `${siteUrl}/#website`,
+					url: siteUrl,
+					name: 'Leonardo Tononi',
+					description: copy.description,
+					inLanguage: lang,
+					publisher: { '@id': `${siteUrl}/#person` }
+				}
+			]
+		})
+	);
 </script>
 
 <svelte:head>
-	<title>{siteTitle}{secondaryTitle ? ` ${secondaryTitle}` : ''}</title>
-	<meta name="description" content={description} />
-	<meta name="keywords" content={keywords} />
-	<meta name="author" content={author} />
-	<meta
-		name="robots"
-		content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-	/>
-	<link rel="canonical" href={siteUrl} />
+	<title>{copy.title}</title>
+	<meta name="description" content={copy.description} />
+	<link rel="canonical" href={url} />
+	<link rel="alternate" hreflang="it" href={siteUrl + content.it.path} />
+	<link rel="alternate" hreflang="en" href={siteUrl + content.en.path} />
+	<link rel="alternate" hreflang="x-default" href={siteUrl + content.it.path} />
 
-	<meta property="og:site_name" content={siteTitle} />
-	<meta property="og:title" content={`${siteTitle}${secondaryTitle ? ` ${secondaryTitle}` : ''}`} />
-	<meta property="og:description" content={description} />
+	<meta property="og:site_name" content="Leonardo Tononi" />
+	<meta property="og:title" content={copy.title} />
+	<meta property="og:description" content={copy.description} />
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={siteUrl} />
-	<meta property="og:image" content={`${siteUrl}${image}`} />
-	<meta property="og:image:alt" content="Leonardo Tononi" />
-	<meta property="og:locale" content="en_US" />
-
-	<meta name="twitter:site" content="@leonardotononi" />
-	<meta name="twitter:creator" content="@leonardotononi" />
-	<meta
-		name="twitter:title"
-		content={`${siteTitle}${secondaryTitle ? ` ${secondaryTitle}` : ''}`}
-	/>
-	<meta name="twitter:description" content={description} />
-	<meta name="twitter:image" content={`${siteUrl}${image}`} />
-	<meta name="twitter:image:alt" content="Leonardo Tononi" />
+	<meta property="og:url" content={url} />
+	<meta property="og:image" content={image} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={copy.hero.lines.join(' ')} />
+	<meta property="og:locale" content={copy.locale} />
 	<meta name="twitter:card" content="summary_large_image" />
 
-	{#if mounted}
-		<SchemaOrg {...schemaOrgProps} />
-	{/if}
+	{@html `<script type="application/ld+json">${jsonLd}<\/script>`}
 </svelte:head>
