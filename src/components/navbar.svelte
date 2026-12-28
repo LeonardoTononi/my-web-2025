@@ -1,99 +1,40 @@
 <script>
-	import { onMount } from 'svelte';
+	import { email } from '$lib/email.svelte.js';
 
-	/** Shown only after the hero “Leonardo” logo leaves the viewport. */
-	let showLogo = false;
-
-	onMount(() => {
-		const heroLogo = document.querySelector('[data-hero-logo]');
-		if (!heroLogo) {
-			showLogo = true;
-			return;
-		}
-
-		// Shrink the observation root by the sticky nav height so the swap
-		// happens as the hero mark slips under the bar — not after it fully exits.
-		const nav = document.querySelector('[data-site-nav]');
-		const navOffset = nav instanceof HTMLElement ? Math.ceil(nav.getBoundingClientRect().height) : 72;
-
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				showLogo = !entry.isIntersecting;
-			},
-			{
-				root: null,
-				threshold: 0,
-				rootMargin: `-${navOffset}px 0px 0px 0px`
-			}
-		);
-
-		observer.observe(heroLogo);
-		return () => observer.disconnect();
-	});
+	/** @type {{ copy: import('$lib/content.js').Copy; lang: import('$lib/content.js').Lang }} */
+	let { copy, lang } = $props();
 </script>
 
-<nav
-	data-site-nav
-	class="sticky top-0 z-50 border-b border-white/[0.06] bg-[rgb(19,18,18)]/80 backdrop-blur-md"
->
-	<div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 lg:px-8">
-		<a
-			href="/"
-			class="logo text-3xl text-white transition-opacity duration-300 ease-out hover:opacity-80 lg:text-4xl {showLogo
-				? 'opacity-100'
-				: 'pointer-events-none opacity-0'}"
-			aria-hidden={showLogo ? undefined : 'true'}
-			tabindex={showLogo ? undefined : -1}
-		>
-			Leonardo
+<header class="nav" id="nav">
+	<div class="nav-pill">
+		<a class="brand" href="#top" aria-label="Leonardo Tononi, {copy.nav.home}">
+			<img class="avatar" src="/leonardo-garda-avatar.webp" alt="" width="34" height="34" />
+			<span class="brand-name">Leonardo Tononi</span>
 		</a>
-		<div class="flex items-center gap-2">
+		<nav class="nav-links" aria-label={copy.nav.label}>
+			<span class="nav-ind" aria-hidden="true"></span>
+			<a href="#work" data-s="work">{copy.nav.work}</a>
+			<a href="#ai" data-s="ai">AI</a>
+			<a href="#story" data-s="story">{copy.nav.story}</a>
+			<a href="#contact" data-s="contact">{copy.nav.contact}</a>
+		</nav>
+		<!-- Full reload so <html lang> always matches the page. -->
+		<div class="lang" role="group" aria-label={copy.nav.language} data-sveltekit-reload>
 			<a
-				class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/80 transition-colors hover:border-white/25 hover:bg-white/5 hover:text-white"
-				aria-label="LinkedIn Profile"
-				href="https://www.linkedin.com/in/leonardo-tononi/"
-				target="_blank"
-				rel="noopener noreferrer"
+				href="/"
+				lang="it"
+				hreflang="it"
+				aria-label="Italiano"
+				aria-current={lang === 'it' ? 'true' : undefined}>IT</a
 			>
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					class="h-5 w-5"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.75"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-					<path d="M8 10v6"></path>
-					<path d="M8 7.5v.01"></path>
-					<path d="M12 16v-4a2 2 0 0 1 4 0v4"></path>
-				</svg>
-			</a>
 			<a
-				class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/80 transition-colors hover:border-white/25 hover:bg-white/5 hover:text-white"
-				aria-label="Instagram Profile"
-				href="https://www.instagram.com/leonardo.tononi/"
-				target="_blank"
-				rel="noopener noreferrer"
+				href="/en/"
+				lang="en"
+				hreflang="en"
+				aria-label="English"
+				aria-current={lang === 'en' ? 'true' : undefined}>EN</a
 			>
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					class="h-5 w-5"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.75"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				>
-					<rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-					<path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-					<line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-				</svg>
-			</a>
 		</div>
+		<a class="btn btn-ink btn-sm nav-cta" href={email.href}>{copy.nav.write}</a>
 	</div>
-</nav>
+</header>

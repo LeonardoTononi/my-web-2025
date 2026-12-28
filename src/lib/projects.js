@@ -1,81 +1,103 @@
 /**
- * @typedef {'live'} ProjectStatus
  * @typedef {{
+ *   id: string;
  *   url: string;
- *   logo: string;
- *   screenshot: string;
  *   name: string;
- *   description: string;
- *   techStack: string[];
- *   status: ProjectStatus;
- *   type: string;
+ *   group: 'own' | 'client';
+ *   role?: { it: string; en: string };
+ *   stack: string[];
+ *   description: { it: string; en: string };
  * }} Project
  */
 
-/** @type {Project[]} */
+/**
+ * In page order: his own companies first, then websites made for clients. Images live in /static/projects/{id}-{desktop|mobile}-{width}.webp
+ * (see scripts/capture-project-shots.mjs) and stage colours in app.css (.s-{id}).
+ * @type {Project[]}
+ */
 export const projects = [
 	{
+		id: 'hotel-vittoria',
+		group: 'own',
+		role: { it: 'Responsabile gestione, finanza e tecnologia', en: 'Manager, CFO and CTO' },
 		url: 'https://hotelvittoriamaderno.it',
-		logo: '/projects/hotel-vittoria-logo.png',
-		screenshot: '/projects/hotel-vittoria-shot.jpg',
 		name: 'Hotel Vittoria',
-		description:
-			'Elegant hotel website with online room booking, amenities, and a clear guest journey from discovery to reservation.',
-		techStack: ['SvelteKit', 'Booking engine'],
-		status: 'live',
-		type: 'Hospitality'
+		stack: ['SvelteKit', 'Booking engine'],
+		description: {
+			it: 'Hotel 3 stelle a Toscolano Maderno, sul Lago di Garda. Il sito accompagna l’ospite dalla prima visita alla prenotazione diretta.',
+			en: 'A 3-star hotel in Toscolano Maderno, on Lake Garda. The website takes guests from first visit to direct booking.'
+		}
 	},
 	{
+		id: 'borgo-antico',
+		group: 'own',
+		role: { it: 'Responsabile gestione, finanza e tecnologia', en: 'Manager, CFO and CTO' },
 		url: 'https://borgoanticoapartments.com',
-		logo: '/projects/borgo-antico-logo.png',
-		screenshot: '/projects/borgo-antico-shot.jpg',
 		name: 'Borgo Antico Apartments',
-		description:
-			'Holiday apartments site on Lake Garda — renovated flats, shared pool and olive garden, with a clear path to book direct.',
-		techStack: ['SvelteKit', 'Booking'],
-		status: 'live',
-		type: 'Hospitality'
+		stack: ['SvelteKit', 'Booking'],
+		description: {
+			it: 'Appartamenti vacanza sul Lago di Garda: alloggi rinnovati, piscina condivisa e giardino di ulivi, con un percorso chiaro per prenotare direttamente.',
+			en: 'Holiday apartments on Lake Garda: renovated flats, a shared pool and an olive garden, with a clear path to book direct.'
+		}
 	},
 	{
+		id: 'camerio',
+		group: 'own',
+		role: { it: 'Fondatore', en: 'Founder' },
+		url: 'https://www.camerio.it',
+		name: 'Camerio',
+		stack: ['Next.js'],
+		description: {
+			it: 'Il gestionale per hotel, B&B e appartamenti: calendario, portali, prezzi, messaggi e check-in in un unico posto. Lista d’attesa aperta per la stagione pilota 2027.',
+			en: 'The management system for hotels, B&Bs and apartments: calendar, channels, pricing, messages and check-in in one place. Waitlist open for the 2027 pilot season.'
+		}
+	},
+	{
+		id: 'sitochefunziona',
+		group: 'own',
+		role: { it: 'Fondatore', en: 'Founder' },
 		url: 'https://www.sitochefunziona.it',
-		logo: '/projects/sitochefunziona-logo.svg',
-		screenshot: '/projects/sitochefunziona-shot.jpg',
 		name: 'SitoCheFunziona',
-		description:
-			'Agency site for rebuilding business websites that convert — free mockups, clearer journeys, more direct enquiries and bookings.',
-		techStack: ['Next.js'],
-		status: 'live',
-		type: 'Agency'
+		stack: ['Next.js'],
+		description: {
+			it: 'Siti per hotel, B&B e case vacanza. Si parte da un mockup gratuito.',
+			en: 'Websites for hotels, B&Bs and holiday homes. It starts with a free mockup.'
+		}
 	},
 	{
+		id: 'santandrea',
+		group: 'client',
+		url: 'https://www.residencesantandrea.it',
+		name: 'Residence Sant’Andrea',
+		stack: ['Next.js'],
+		description: {
+			it: 'Appartamenti arredati in affitto annuale a Salò e Gardone Riviera. Sito in italiano, inglese e tedesco.',
+			en: 'Furnished apartments for annual rent in Salò and Gardone Riviera. Website in Italian, English and German.'
+		}
+	},
+	{
+		id: 'bernardita',
+		group: 'client',
 		url: 'https://terapiaconbernardita.com',
-		logo: '/projects/bernardita-logo.svg',
-		screenshot: '/projects/bernardita-shot.jpg',
 		name: 'Terapia con Bernardita',
-		description:
-			'Online therapy site for psychologist Bernardita García Celedón — session booking, bilingual ES/EN, psychoanalysis and couple therapy.',
-		techStack: ['SvelteKit', 'Booking'],
-		status: 'live',
-		type: 'Health'
+		stack: ['SvelteKit', 'Booking'],
+		description: {
+			it: 'Terapia online con la psicologa Bernardita García Celedón: prenotazione delle sedute, in spagnolo e in inglese.',
+			en: 'Online therapy with psychologist Bernardita García Celedón: session booking, in Spanish and English.'
+		}
 	},
 	{
+		id: 'joaquina',
+		group: 'client',
 		url: 'https://joaquinatrainer.com',
-		logo: '/projects/joaquina-logo.png',
-		screenshot: '/projects/joaquina-shot.jpg',
 		name: 'Joaquina Trainer',
-		description:
-			'Personal trainer & health coach site with custom training packages, clear pricing, and a direct path to start training.',
-		techStack: ['SvelteKit'],
-		status: 'live',
-		type: 'Coaching'
+		stack: ['SvelteKit'],
+		description: {
+			it: 'Personal trainer e health coach: pacchetti su misura, prezzi chiari e un modo diretto per iniziare.',
+			en: 'Personal trainer and health coach: tailored packages, clear pricing and a direct way to start.'
+		}
 	}
 ];
 
-/** @type {{ id: ProjectStatus; label: string; blurb: string }[]} */
-export const projectGroups = [
-	{
-		id: 'live',
-		label: 'Live',
-		blurb: 'Active client sites and products online now.'
-	}
-];
+/** @param {string} url */
+export const domain = (url) => url.replace(/^https?:\/\/(www\.)?/, '');
