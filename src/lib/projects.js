@@ -5,7 +5,7 @@
  *   name: string;
  *   group: 'own' | 'client';
  *   role?: { it: string; en: string };
- *   stack: string[];
+ *   hook: { it: string; en: string };
  *   description: { it: string; en: string };
  * }} Project
  */
@@ -22,10 +22,13 @@ export const projects = [
 		role: { it: 'Responsabile gestione, finanza e tecnologia', en: 'Manager, CFO and CTO' },
 		url: 'https://hotelvittoriamaderno.it',
 		name: 'Hotel Vittoria',
-		stack: ['SvelteKit', 'Booking engine'],
+		hook: {
+			it: 'Chi prenota qui paga meno che su Booking.',
+			en: 'Book here and pay less than on Booking.'
+		},
 		description: {
-			it: 'Hotel 3 stelle a Toscolano Maderno, sul Lago di Garda. Il sito accompagna l’ospite dalla prima visita alla prenotazione diretta.',
-			en: 'A 3-star hotel in Toscolano Maderno, on Lake Garda. The website takes guests from first visit to direct booking.'
+			it: 'In genere il 10% in meno, e il sito lo dice subito. Hotel 3 stelle a Toscolano Maderno, sul Lago di Garda.',
+			en: 'Usually 10% less, and the website says so right away. A 3-star hotel in Toscolano Maderno, on Lake Garda.'
 		}
 	},
 	{
@@ -34,10 +37,13 @@ export const projects = [
 		role: { it: 'Responsabile gestione, finanza e tecnologia', en: 'Manager, CFO and CTO' },
 		url: 'https://borgoanticoapartments.com',
 		name: 'Borgo Antico Apartments',
-		stack: ['SvelteKit', 'Booking'],
+		hook: {
+			it: 'Cinque lingue. Zero commissioni ai portali.',
+			en: 'Five languages. Zero portal commission.'
+		},
 		description: {
-			it: 'Appartamenti vacanza sul Lago di Garda: alloggi rinnovati, piscina condivisa e giardino di ulivi, con un percorso chiaro per prenotare direttamente.',
-			en: 'Holiday apartments on Lake Garda: renovated flats, a shared pool and an olive garden, with a clear path to book direct.'
+			it: 'Chi prenota dal sito tratta direttamente con noi. Undici appartamenti con piscina sul Lago di Garda, nello stesso parco dell’hotel.',
+			en: 'Guests who book on the website deal directly with us. Eleven apartments with a pool on Lake Garda, in the same grounds as the hotel.'
 		}
 	},
 	{
@@ -46,10 +52,13 @@ export const projects = [
 		role: { it: 'Fondatore', en: 'Founder' },
 		url: 'https://www.camerio.it',
 		name: 'Camerio',
-		stack: ['Next.js'],
+		hook: {
+			it: 'Ti dice a quanto vendere ogni camera. Da 25 € al mese.',
+			en: 'It tells you what to charge for every room. From €25 a month.'
+		},
 		description: {
-			it: 'Il gestionale per hotel, B&B e appartamenti: calendario, portali, prezzi, messaggi e check-in in un unico posto. Lista d’attesa aperta per la stagione pilota 2027.',
-			en: 'The management system for hotels, B&Bs and apartments: calendar, channels, pricing, messages and check-in in one place. Waitlist open for the 2027 pilot season.'
+			it: 'Gestionale per hotel, B&B e appartamenti: propone il prezzo, decidi tu. Zero commissioni sulle prenotazioni. Lista d’attesa per fine stagione 2027.',
+			en: 'Management system for hotels, B&Bs and apartments: it suggests the price, you decide. No commission on bookings. Waitlist for the end of the 2027 season.'
 		}
 	},
 	{
@@ -58,10 +67,13 @@ export const projects = [
 		role: { it: 'Fondatore', en: 'Founder' },
 		url: 'https://www.sitochefunziona.it',
 		name: 'SitoCheFunziona',
-		stack: ['Next.js'],
+		hook: {
+			it: 'Ti dico cosa non va nel tuo sito. Gratis.',
+			en: 'I tell you what’s wrong with your website. Free.'
+		},
 		description: {
-			it: 'Siti per hotel, B&B e case vacanza. Si parte da un mockup gratuito.',
-			en: 'Websites for hotels, B&Bs and holiday homes. It starts with a free mockup.'
+			it: 'Siti per hotel, B&B e case vacanza. Parli sempre con me, dall’inizio alla fine.',
+			en: 'Websites for hotels, B&Bs and holiday homes. You always deal with me, from start to finish.'
 		}
 	},
 	{
@@ -69,10 +81,13 @@ export const projects = [
 		group: 'client',
 		url: 'https://www.residencesantandrea.it',
 		name: 'Residence Sant’Andrea',
-		stack: ['Next.js'],
+		hook: {
+			it: 'Sette appartamenti, sette pagine, tre lingue.',
+			en: 'Seven apartments, seven pages, three languages.'
+		},
 		description: {
-			it: 'Appartamenti arredati in affitto annuale a Salò e Gardone Riviera. Sito in italiano, inglese e tedesco.',
-			en: 'Furnished apartments for annual rent in Salò and Gardone Riviera. Website in Italian, English and German.'
+			it: 'Case arredate in affitto annuale a Salò e Gardone Riviera.',
+			en: 'Furnished homes for annual rent in Salò and Gardone Riviera.'
 		}
 	},
 	{
@@ -80,10 +95,13 @@ export const projects = [
 		group: 'client',
 		url: 'https://terapiaconbernardita.com',
 		name: 'Terapia con Bernardita',
-		stack: ['SvelteKit', 'Booking'],
+		hook: {
+			it: 'La prima seduta si prenota online, senza telefonare.',
+			en: 'Book the first session online, no phone call.'
+		},
 		description: {
-			it: 'Terapia online con la psicologa Bernardita García Celedón: prenotazione delle sedute, in spagnolo e in inglese.',
-			en: 'Online therapy with psychologist Bernardita García Celedón: session booking, in Spanish and English.'
+			it: 'Terapia online in spagnolo e in inglese, con le tariffe già in chiaro.',
+			en: 'Online therapy in Spanish and English, with fees shown upfront.'
 		}
 	},
 	{
@@ -91,10 +109,13 @@ export const projects = [
 		group: 'client',
 		url: 'https://joaquinatrainer.com',
 		name: 'Joaquina Trainer',
-		stack: ['SvelteKit'],
+		hook: {
+			it: 'Prezzi chiari. Per iniziare basta un WhatsApp.',
+			en: 'Clear prices. One WhatsApp to get started.'
+		},
 		description: {
-			it: 'Personal trainer e health coach: pacchetti su misura, prezzi chiari e un modo diretto per iniziare.',
-			en: 'Personal trainer and health coach: tailored packages, clear pricing and a direct way to start.'
+			it: 'Personal trainer a Barcellona.',
+			en: 'Personal trainer in Barcelona.'
 		}
 	}
 ];

@@ -17,10 +17,10 @@
 	<div class="stage-copy">
 		<h4>{project.name}</h4>
 		{#if project.role}<p class="role">{project.role[lang]}</p>{/if}
+		<p class="hook">
+			{#each project.hook[lang].split(/(?<=\.) /) as sentence}<span>{sentence}{' '}</span>{/each}
+		</p>
 		<p>{project.description[lang]}</p>
-		<ul class="chips" aria-label={copy.work.tech}>
-			{#each project.stack as tech}<li>{tech}</li>{/each}
-		</ul>
 		<a class="btn btn-white" href={project.url} target="_blank" rel="noopener">
 			{copy.work.open}
 			{domain(project.url)}<Icon name="arrow" />

@@ -1,6 +1,26 @@
 @import '@fontsource-variable/funnel-display/index.css';
 @import '@fontsource-variable/onest/index.css';
 
+/* System fonts scaled to the web fonts, so text keeps its lines while they load.
+   Text widths use em, not ch, because ch depends on the font in use. */
+@font-face {
+	font-family: 'Onest Fallback';
+	src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans');
+	size-adjust: 105%;
+	ascent-override: 92.4%;
+	descent-override: 28.6%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Funnel Fallback';
+	src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'),
+		local('Liberation Sans Bold');
+	font-weight: 600;
+	size-adjust: 99.7%;
+	ascent-override: 100.3%;
+	descent-override: 25.1%;
+	line-gap-override: 0%;
+}
 :root {
 	--ink: #0b0d12;
 	--ink-2: #414756;
@@ -15,8 +35,8 @@
 	--c5: #f2711c;
 	--c6: #8a55e6;
 	--c7: #0b0d12;
-	--display: 'Funnel Display Variable', ui-sans-serif, system-ui, sans-serif;
-	--body: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
+	--display: 'Funnel Display Variable', 'Funnel Fallback', ui-sans-serif, system-ui, sans-serif;
+	--body: 'Onest Variable', 'Onest Fallback', ui-sans-serif, system-ui, sans-serif;
 	--spring: linear(
 		0,
 		0.009,
@@ -375,7 +395,7 @@ h4 {
 }
 h1 {
 	font-size: clamp(40px, 5.4vw, 78px);
-	max-width: 23ch;
+	max-width: 13.225em;
 	margin-inline: auto;
 }
 h1 span {
@@ -385,7 +405,7 @@ h1 span {
 	color: var(--lake);
 }
 .lede {
-	max-width: 56ch;
+	max-width: 37.24em;
 	margin: 28px auto 0;
 	font-size: clamp(17px, 1.4vw, 20px);
 	line-height: 1.5;
@@ -601,7 +621,7 @@ h2 {
 	font-size: clamp(40px, 5.6vw, 76px);
 }
 .section-head p {
-	max-width: 48ch;
+	max-width: 31.92em;
 	margin: 16px auto 0;
 	text-wrap: balance;
 	font-size: clamp(17px, 1.5vw, 21px);
@@ -756,7 +776,8 @@ h2 {
 	z-index: 2;
 }
 .stage-copy h4 {
-	font-size: clamp(30px, 3.3vw, 48px);
+	font-size: clamp(19px, 1.6vw, 23px);
+	letter-spacing: -0.01em;
 	overflow-wrap: anywhere;
 }
 .stage-copy p {
@@ -765,19 +786,15 @@ h2 {
 	line-height: 1.5;
 	text-wrap: pretty;
 }
-.chips {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
+.stage-copy .hook {
 	margin-top: 22px;
+	font: 700 clamp(30px, min(2.95vw, 5.2vh), 46px) / 1.03 var(--display);
+	letter-spacing: -0.03em;
+	text-wrap: balance;
 }
-.chips li {
-	padding: 6px 13px;
-	border-radius: 999px;
-	font-size: 14px;
-	font-weight: 500;
-	background: rgba(255, 255, 255, 0.14);
-	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+.hook span {
+	display: block;
+	text-wrap: balance;
 }
 .stage-copy .btn {
 	margin-top: 30px;
@@ -834,8 +851,9 @@ h2 {
 	padding-top: clamp(72px, 9vw, 130px);
 }
 .stage-copy .role {
-	margin-top: 10px;
-	font-weight: 600;
+	margin-top: 4px;
+	font-size: 16px;
+	line-height: 1.35;
 }
 
 /* Client websites: same material as the stages, smaller footprint */
@@ -866,14 +884,15 @@ h2 {
 	padding-right: 0;
 }
 .case h4 {
-	font-size: clamp(26px, 2.2vw, 30px);
+	font-size: 19px;
 }
 .case .stage-copy p {
 	margin-top: 12px;
 	font-size: 16px;
 }
-.case .chips {
-	margin-top: 16px;
+.case .stage-copy .hook {
+	margin-top: 14px;
+	font-size: clamp(28px, 2.35vw, 33px);
 }
 .case .stage-copy .btn {
 	margin-top: 22px;
@@ -900,9 +919,11 @@ h2 {
 		flex-direction: column;
 		align-items: flex-start;
 	}
-	.case .chips {
+	.case .stage-copy .hook + p {
+		margin-bottom: 22px;
+	}
+	.case .stage-copy .btn {
 		margin-top: auto;
-		padding-top: 16px;
 	}
 	.case .stage-devices {
 		margin-top: 0;
@@ -1323,7 +1344,7 @@ h2 {
 }
 .stop p {
 	margin-top: 12px;
-	max-width: 44ch;
+	max-width: 29.26em;
 	font-size: clamp(17px, 1.35vw, 19px);
 	color: var(--ink-2);
 	text-wrap: pretty;
@@ -1413,7 +1434,7 @@ h2 {
 	}
 }
 .contact h2 {
-	max-width: 14ch;
+	max-width: 8.05em;
 	margin-inline: auto;
 }
 .contact-text {
@@ -1421,7 +1442,7 @@ h2 {
 	align-items: center;
 	justify-content: center;
 	gap: 14px;
-	max-width: 44ch;
+	max-width: 29.26em;
 	text-wrap: balance;
 	margin: 26px auto 0;
 	font-size: clamp(17px, 1.5vw, 21px);
@@ -1664,19 +1685,22 @@ h2 {
 		display: none;
 	}
 	.stage-copy h4 {
-		font-size: 30px;
+		font-size: 18px;
+	}
+	.stage-copy .role {
+		margin-top: 2px;
+		font-size: 14.5px;
 	}
 	.stage-copy p {
 		margin-top: 10px;
 		font-size: 15.5px;
 		line-height: 1.45;
 	}
-	.chips {
-		margin-top: 14px;
-	}
-	.chips li {
-		font-size: 13px;
-		padding: 5px 11px;
+	.stage-copy .hook,
+	.case .stage-copy .hook {
+		margin-top: 12px;
+		font-size: clamp(26px, 7.8vw, 31px);
+		line-height: 1.05;
 	}
 	.stage-copy .btn {
 		margin-top: 16px;
