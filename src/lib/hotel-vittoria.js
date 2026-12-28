@@ -7,6 +7,7 @@ export const hotelVittoria = {
 	paths,
 	slider: true,
 	pair: { before: [780, 1240], after: [700, 1328] },
+	foundMobile: [780, 1180],
 	shot: { small: 1200, large: 2336, height: 548 },
 	it: {
 		title: 'Hotel Vittoria: il sito rifatto da chi gestisce l’hotel | Leonardo Tononi',

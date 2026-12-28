@@ -2201,6 +2201,9 @@ h2 {
 	line-height: 1.5;
 	text-wrap: pretty;
 }
+.study-intro h1 span {
+	display: block;
+}
 .study-intro h1 + p {
 	margin-top: 20px;
 }
