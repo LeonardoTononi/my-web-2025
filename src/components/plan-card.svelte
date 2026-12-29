@@ -15,8 +15,8 @@
 </script>
 
 <article class="plan plan-{plan.id}">
-	{#if hook}<p class="plan-badge" class:is-on={badge}>{badge || t.yours}</p>{/if}
 	<h3>{text.name}</h3>
+	{#if badge}<p class="plan-badge">{badge}</p>{/if}
 	{#if hook}<p class="plan-hook">{text.hook}</p>{/if}
 	<p class="plan-price">{euro(plan.setup, lang)} <small>{t.once}</small></p>
 	<p class="plan-month">+ {fee ?? `${euro(plan.month, lang)} ${t.fee.month}`}</p>

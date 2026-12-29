@@ -337,6 +337,9 @@ h4 {
 	color: var(--ink-2);
 	transition: color 0.2s;
 }
+.nav-links a[aria-current] {
+	background: rgba(11, 13, 18, 0.07);
+}
 .nav-links a:hover,
 .nav-links a[aria-current],
 .nav-links a.is-active {
@@ -2663,11 +2666,20 @@ h2 {
 .chips input {
 	position: absolute;
 	inset: 0;
+	z-index: 1;
 	width: 100%;
 	height: 100%;
 	margin: 0;
 	opacity: 0;
 	cursor: pointer;
+}
+.chips span,
+.chips a,
+.toggle button {
+	transition:
+		transform 0.3s var(--out),
+		background-color 0.2s,
+		color 0.2s;
 }
 .chips span,
 .chips a {
@@ -2694,15 +2706,25 @@ h2 {
 	background: var(--ink);
 	color: #fff;
 }
+.chips input:active + span,
+.toggle button:active {
+	transform: scale(0.97);
+}
 .chips input:focus-visible + span {
 	outline: 3px solid var(--lake);
 	outline-offset: 3px;
 }
-.summary {
+.summary,
+.summary-text {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 20px 48px;
+	gap: 24px clamp(28px, 3.4vw, 48px);
+}
+.summary-text {
+	flex: 1;
+}
+.summary {
 	margin-top: 28px;
 	padding: clamp(24px, 3vw, 40px);
 	border-radius: 32px;
@@ -2753,29 +2775,31 @@ h2 {
 	box-shadow: var(--sh-sm);
 }
 .picker .plans {
-	margin-top: 28px;
+	margin-top: 36px;
 }
 .plan {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 }
+/* Sits on the edge of the card, so choosing a business never moves the content */
 .plan-badge {
-	align-self: flex-start;
-	margin-bottom: 14px;
-	padding: 5px 12px;
+	position: absolute;
+	top: -15px;
+	left: clamp(20px, 2.2vw, 30px);
+	padding: 5px 14px;
 	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.2);
+	background: var(--ink);
+	color: #fff;
 	font-size: 14px;
 	font-weight: 600;
-	visibility: hidden;
-}
-.plan-badge.is-on {
-	visibility: visible;
+	line-height: 20px;
 }
 .plan-hook {
 	margin-top: 8px;
 }
 .plan .btn {
+	min-height: 48px;
 	margin-top: auto;
 }
 .plan ul:not(:last-child) {
@@ -2813,7 +2837,7 @@ h2 {
 	margin: 0;
 	font-weight: 600;
 }
-.study-text .plans-note {
+.study-block.study-text .plans-note {
 	font-size: 16px;
 	margin-top: 20px;
 }
@@ -2821,10 +2845,28 @@ h2 {
 	border-bottom: 1px solid var(--line);
 }
 .faq summary {
-	min-height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	min-height: 52px;
 	padding: 14px 0;
 	font-weight: 600;
+	list-style: none;
 	cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+	display: none;
+}
+.faq summary:hover {
+	color: var(--lake);
+}
+.faq summary svg {
+	flex: none;
+	transition: transform 0.3s var(--out);
+}
+.faq details[open] summary svg {
+	transform: rotate(180deg);
 }
 .study-block.study-text .faq p {
 	margin: 0 0 18px;
@@ -2836,16 +2878,22 @@ h2 {
 	.faq {
 		margin-top: 28px;
 	}
+	.summary {
+		flex-direction: column;
+		align-items: stretch;
+	}
 }
 @media (max-width: 860px) {
-	.plan-badge:not(.is-on) {
-		display: none;
+	.picker .plans {
+		gap: 28px;
 	}
 }
 @media (max-width: 760px) {
-	.summary {
+	.summary-text {
 		flex-direction: column;
-		align-items: flex-start;
+		align-items: stretch;
+	}
+	.summary {
 		border-radius: 28px;
 	}
 	.summary-price {
@@ -2872,5 +2920,23 @@ h2 {
 	}
 	.toggle button {
 		padding-inline: 16px;
+	}
+}
+/* These controls need JavaScript: without it the page shows the plans only */
+html:not(.js) :is(.chips, .summary, .toggle, .plan-badge) {
+	display: none;
+}
+@media (forced-colors: active) {
+	.chips input:checked + span,
+	.toggle button[aria-pressed='true'] {
+		outline: 2px solid Highlight;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.faq summary svg,
+	.chips span,
+	.chips a,
+	.toggle button {
+		transition: none;
 	}
 }

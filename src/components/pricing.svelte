@@ -107,16 +107,24 @@
 				<a href={hotelUrl} target="_blank" rel="noopener">{t.hotel}<Icon name="arrow" /></a>
 			</div>
 		</fieldset>
-		<div class="summary" aria-live="polite">
-			<div>
-				<h2>{t.activities[chosen].name}: {t.activities[chosen].offer}</h2>
-				<p>{t.activities[chosen].why}</p>
+		<div class="summary">
+			<div class="summary-text" aria-live="polite">
+				<div>
+					<h2>{t.activities[chosen].offer}</h2>
+					<p>{t.activities[chosen].why}</p>
+				</div>
+				<div class="summary-price">
+					<strong>{euro(setup, lang)}</strong>
+					<span>+ {fee(chosenPlan.month)}</span>
+					<span>{t.firstYear} {euro(firstYear, lang)}</span>
+				</div>
 			</div>
-			<div class="summary-price">
-				<strong>{euro(setup, lang)}</strong>
-				<span>+ {fee(chosenPlan.month)}</span>
-				<span>{t.firstYear} {euro(firstYear, lang)}</span>
-			</div>
+			<a
+				class="btn btn-ink btn-lg"
+				href={mailto(plans.indexOf(chosenPlan))}
+				onclick={() => track('pricing_write', { plan: chosenPlan.id, lang, from: 'summary' })}
+				><Icon name="mail" />{copy.nav.write}</a
+			>
 		</div>
 		<div class="toggle" role="group" aria-label={t.pay.label}>
 			<button type="button" aria-pressed={!byYear} onclick={() => (byYear = false)}
@@ -141,7 +149,8 @@
 						class="btn btn-white"
 						href={mailto(i)}
 						aria-label="{copy.nav.write}: {t.plans[i].name}"
-						onclick={() => track('pricing_write', { plan: plan.id, lang })}>{copy.nav.write}</a
+						onclick={() => track('pricing_write', { plan: plan.id, lang, from: 'card' })}
+						>{copy.nav.write}</a
 					>
 				</PlanCard>
 			{/each}
@@ -176,7 +185,7 @@
 		<div class="faq">
 			{#each t.faq as item, i}
 				<details open={i === 0}>
-					<summary>{item.q}</summary>
+					<summary>{item.q}<Icon name="chevron" /></summary>
 					<p>{item.a}</p>
 				</details>
 			{/each}
