@@ -3,6 +3,7 @@
 	import { projects } from '$lib/projects.js';
 	import Device from './device.svelte';
 	import Icon from './icon.svelte';
+	import Lake from './lake.svelte';
 
 	/** @type {{ copy: import('$lib/content.js').Copy }} */
 	let { copy } = $props();
@@ -19,7 +20,8 @@
 	const phone = '(min-width: 761px) 13vw, (min-width: 460px) 180px, 39vw';
 </script>
 
-<section class="hero" id="top">
+<section class="hero has-lake" id="top">
+	<Lake />
 	<div class="wrap hero-copy">
 		<h1>
 			<span>{copy.hero.lines[0]}</span>

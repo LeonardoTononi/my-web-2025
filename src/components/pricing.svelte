@@ -11,6 +11,7 @@
 	import Contact from './cta.svelte';
 	import Footer from './footer.svelte';
 	import Icon from './icon.svelte';
+	import Lake from './lake.svelte';
 	import PlanCard from './plan-card.svelte';
 
 	/** @type {{ lang: import('$lib/content.js').Lang }} */
@@ -88,9 +89,12 @@
 <a class="skip" href="#main">{copy.skip}</a>
 <Navbar {copy} {lang} {paths} home={copy.path} />
 <main id="main">
-	<header class="wrap agency-top">
-		<h1>{t.heading}</h1>
-		<p class="lede">{t.lede}</p>
+	<header class="has-lake">
+		<Lake />
+		<div class="wrap agency-top">
+			<h1>{t.heading}</h1>
+			<p class="lede">{t.lede}</p>
+		</div>
 	</header>
 
 	<section class="wrap picker" aria-label={t.choose}>

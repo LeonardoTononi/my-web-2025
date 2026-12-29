@@ -11,6 +11,7 @@
 	import Contact from './cta.svelte';
 	import Footer from './footer.svelte';
 	import Icon from './icon.svelte';
+	import Lake from './lake.svelte';
 	import PlanCard from './plan-card.svelte';
 
 	/** @type {{ lang: import('$lib/content.js').Lang }} */
@@ -29,12 +30,15 @@
 <a class="skip" href="#main">{copy.skip}</a>
 <Navbar {copy} {lang} {paths} home={copy.path} />
 <main id="main">
-	<header class="wrap agency-top">
-		<h1><span>{t.heading[0]}</span><span class="h1-b">{t.heading[1]}</span></h1>
-		<p class="lede">{t.lede}</p>
-		<div class="hero-cta">
-			<a class="btn btn-ink btn-lg" href={email.href}><Icon name="mail" />{copy.nav.write}</a>
-			<a class="btn btn-ghost btn-lg" href={pdf} download><Icon name="download" />{t.download}</a>
+	<header class="has-lake">
+		<Lake />
+		<div class="wrap agency-top">
+			<h1><span>{t.heading[0]}</span><span class="h1-b">{t.heading[1]}</span></h1>
+			<p class="lede">{t.lede}</p>
+			<div class="hero-cta">
+				<a class="btn btn-ink btn-lg" href={email.href}><Icon name="mail" />{copy.nav.write}</a>
+				<a class="btn btn-ghost btn-lg" href={pdf} download><Icon name="download" />{t.download}</a>
+			</div>
 		</div>
 	</header>
 

@@ -2683,6 +2683,7 @@ h2 {
 }
 .chips span,
 .chips a {
+	background: #fff;
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -2938,5 +2939,102 @@ html:not(.js) :is(.chips, .summary, .toggle, .plan-badge) {
 	.chips a,
 	.toggle button {
 		transition: none;
+	}
+}
+
+/* Lake Garda: its shoreline spreads into the empty space around the copy (scripts/draw-lake-lines.mjs) */
+.has-lake {
+	position: relative;
+	isolation: isolate;
+}
+.lake {
+	display: none;
+}
+@media (min-width: 761px) {
+	.lake {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		display: block;
+		overflow: hidden;
+		pointer-events: none;
+		opacity: 0.5;
+		mask-composite: intersect;
+		mask-repeat: no-repeat;
+	}
+	/* The colours of the page glow, seen through the lines */
+	.lake i {
+		position: absolute;
+		inset: 0 -40%;
+		background: linear-gradient(
+			100deg,
+			#f0608c 8%,
+			#8fae1b 24%,
+			#10b4c8 40%,
+			#4a66ff 56%,
+			#8a55e6 68%,
+			#ff8028 88%
+		);
+	}
+	.lake-top {
+		mask-image: url('/lake.svg'),
+			radial-gradient(max(30vw, 400px) 380px at 50% 330px, transparent 78%, #000 135%),
+			linear-gradient(#000 45%, transparent 92%);
+		mask-size:
+			max(100%, 1500px) auto,
+			100% 100%,
+			100% 100%;
+		mask-position: 50% 0;
+	}
+	/* The opening of the prices page is short: the lines run on beside the choices */
+	.has-lake:has(+ .picker) .lake-top {
+		bottom: -280px;
+	}
+	.picker {
+		position: relative;
+	}
+	.lake-sides {
+		display: none;
+	}
+}
+/* Narrower screens have no margins to fill */
+@media (min-width: 1440px) {
+	.lake-sides {
+		inset: -160px 0 -420px;
+		display: block;
+		mask-image: url('/lake.svg'),
+			linear-gradient(
+				90deg,
+				#000,
+				transparent calc(50% - 630px),
+				transparent calc(50% + 630px),
+				#000
+			),
+			linear-gradient(transparent, #000 35%, #000 60%, transparent);
+		mask-size:
+			max(100%, 1500px) auto,
+			100% 100%,
+			100% 100%;
+		mask-position: 50% 50%;
+	}
+	.story .lake-sides {
+		inset: 0;
+		mask-size:
+			max(190%, 2800px) auto,
+			100% 100%,
+			100% 100%;
+	}
+}
+@media (min-width: 1001px) and (hover: hover) {
+	.hero .lake i {
+		animation: lake-light 26s ease-in-out infinite alternate;
+	}
+}
+@keyframes lake-light {
+	from {
+		transform: translateX(-20%);
+	}
+	to {
+		transform: translateX(20%);
 	}
 }

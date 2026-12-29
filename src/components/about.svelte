@@ -1,9 +1,12 @@
 <script>
+	import Lake from './lake.svelte';
+
 	/** @type {{ copy: import('$lib/content.js').Copy }} */
 	let { copy } = $props();
 </script>
 
-<section class="story" id="story">
+<section class="story has-lake" id="story">
+	<Lake kind="sides" />
 	<div class="wrap story-grid">
 		<div class="story-side">
 			<h2>{copy.story.title}</h2>
