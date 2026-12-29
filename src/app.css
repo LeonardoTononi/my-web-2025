@@ -2956,7 +2956,7 @@ html:not(.js) :is(.chips, .summary, .toggle, .plan-badge) {
 	}
 }
 
-/* Soft blue light on both sides of a page opening, clear behind the copy */
+/* Soft blue light on both sides of a page opening, clear behind the copy. It comes in from the edges */
 .has-light {
 	position: relative;
 	isolation: isolate;
@@ -2966,17 +2966,76 @@ html:not(.js) :is(.chips, .summary, .toggle, .plan-badge) {
 	inset: 0 0 auto;
 	z-index: -1;
 	height: 760px;
+	overflow: hidden;
 	pointer-events: none;
-	background: radial-gradient(46% 62% at 0% 30%, rgba(16, 180, 200, 0.2), transparent),
-		radial-gradient(46% 62% at 100% 22%, rgba(11, 116, 196, 0.18), transparent);
 	mask-image: linear-gradient(#000 40%, transparent);
+}
+.light::before,
+.light::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(46% 62% at 0% 30%, rgba(16, 180, 200, 0.2), transparent);
+	animation: light-in 1.8s var(--out) 0.1s backwards;
+}
+.light::after {
+	--from: 34%;
+	background: radial-gradient(46% 62% at 100% 22%, rgba(11, 116, 196, 0.18), transparent);
+	animation-delay: 0.35s;
+}
+@keyframes light-in {
+	from {
+		opacity: 0;
+		transform: translateX(var(--from, -34%));
+	}
 }
 @media (max-width: 760px) {
 	/* Two wide pools at different heights: side by side they would leave a white column */
-	.light {
-		background: radial-gradient(110% 38% at 0% 8%, rgba(16, 180, 200, 0.2), transparent),
-			radial-gradient(110% 38% at 100% 44%, rgba(11, 116, 196, 0.14), transparent);
+	.light::before {
+		background: radial-gradient(110% 38% at 0% 8%, rgba(16, 180, 200, 0.2), transparent);
 	}
+	.light::after {
+		background: radial-gradient(110% 38% at 100% 44%, rgba(11, 116, 196, 0.14), transparent);
+	}
+}
+/* The page glow opens under the devices when its middle, marked by the <i>, comes into view */
+.aurora i {
+	position: absolute;
+	top: 60%;
+	left: 50%;
+	width: 1px;
+	height: 1px;
+}
+.js .aurora {
+	transition:
+		opacity 1.4s var(--out) 0.25s,
+		scale 1.8s var(--out) 0.25s;
+}
+.js .aurora:not(.is-live) {
+	opacity: 0;
+	scale: 1 0.5;
+}
+/* In the contact panel the colours light up one after the other, each time it comes into view */
+.js .contact-glow i {
+	transition:
+		opacity 1.1s var(--out),
+		scale 1.4s var(--out);
+}
+.js .contact-glow:not(.is-live) i {
+	opacity: 0;
+	scale: 0.5;
+}
+.js .contact-glow.is-live i:nth-child(2) {
+	transition-delay: 0.14s;
+}
+.js .contact-glow.is-live i:nth-child(3) {
+	transition-delay: 0.28s;
+}
+.js .contact-glow.is-live i:nth-child(4) {
+	transition-delay: 0.42s;
+}
+.js .contact-glow.is-live i:nth-child(5) {
+	transition-delay: 0.56s;
 }
 /* On short openings the light runs on under the section that follows */
 .has-light + * {
