@@ -7,7 +7,7 @@
 	const t = $derived(pricing[lang].teaser);
 </script>
 
-<section class="has-lake" id="prices">
+<section class="prices-band has-lake" id="prices">
 	<Lake kind="sides" />
 	<div class="wrap study-block study-text" data-r>
 		<h2>{t.title}</h2>

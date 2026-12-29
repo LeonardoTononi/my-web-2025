@@ -3017,6 +3017,18 @@ html:not(.js) :is(.chips, .summary, .toggle, .plan-badge) {
 			100% 100%;
 		mask-position: 50% 50%;
 	}
+	/* Inside the prices band the lines run from edge to edge */
+	.prices-band .lake-sides {
+		inset: 0;
+		mask-image: url('/lake.svg'),
+			linear-gradient(
+				90deg,
+				#000,
+				transparent calc(50% - 630px),
+				transparent calc(50% + 630px),
+				#000
+			);
+	}
 	.story .lake-sides {
 		inset: 0;
 		mask-size:
@@ -3024,6 +3036,15 @@ html:not(.js) :is(.chips, .summary, .toggle, .plan-badge) {
 			100% 100%,
 			100% 100%;
 	}
+}
+/* Prices on the home: a band of its own between the work and AI */
+.prices-band {
+	margin-top: clamp(72px, 9vw, 128px);
+	padding-block: clamp(56px, 7vw, 104px);
+	background: #f1f5fc;
+}
+.prices-band .study-block {
+	padding-top: 0;
 }
 @media (min-width: 1001px) and (hover: hover) {
 	.hero .lake i {
