@@ -3,8 +3,8 @@
 	import { email } from '$lib/email.svelte.js';
 	import Icon from './icon.svelte';
 
-	/** @type {{ copy: import('$lib/content.js').Copy }} */
-	let { copy } = $props();
+	/** @type {{ copy: import('$lib/content.js').Copy; title?: string; text?: string }} */
+	let { copy, title = copy.contact.title, text = copy.contact.text } = $props();
 
 	let copied = $state(false);
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
@@ -27,7 +27,7 @@
 	<div class="wrap">
 		<div class="contact-panel" data-r>
 			<div class="contact-glow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-			<h2>{copy.contact.title}</h2>
+			<h2>{title}</h2>
 			<p class="contact-text">
 				<img
 					class="avatar"
@@ -37,7 +37,7 @@
 					height="48"
 					loading="lazy"
 				/>
-				{copy.contact.text}
+				{text}
 			</p>
 			<div class="mailbar">
 				<a class="mail-link" href={email.href}><Icon name="mail" /><span>{email.text}</span></a>
