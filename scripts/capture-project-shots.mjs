@@ -19,12 +19,16 @@ const sites = {
 	joaquina: 'https://www.joaquinatrainer.com/'
 };
 
+const desktop = {
+	viewport: { width: 1440, height: 900 },
+	deviceScaleFactor: 2,
+	widths: [640, 1280, 1920]
+};
+
+// The page header shows the home page of some sites (desktop), so their work card uses a second picture (section).
 const devices = {
-	desktop: {
-		viewport: { width: 1440, height: 900 },
-		deviceScaleFactor: 2,
-		widths: [640, 1280, 1920]
-	},
+	desktop,
+	section: desktop,
 	mobile: {
 		viewport: { width: 390, height: 844 },
 		deviceScaleFactor: 3,
@@ -37,16 +41,38 @@ const devices = {
 // Chosen by hand (inner sections of the site): capturing these again would overwrite them.
 const manual = new Set(['joaquina-mobile']);
 
-// Shots of an inner section: the heading to look for, how far above it the picture starts, and an optional crop.
+const leftMargin = {
+	viewport: { width: 1760, height: 900 },
+	clip: { x: 0, y: 0, width: 1440, height: 900 }
+};
+
+// Shots of an inner section: the heading to look for, how far above it the picture starts, and an optional window size and crop.
 const sections = {
+	// The pyramid alone, on the left: on phones the phone frame covers the right side of the picture.
 	'joaquina-desktop': {
 		heading: /^Smart Training\s*Method$/,
 		above: 300,
-		hide: 'a[href*="wa.me"], a[href*="whatsapp"] { visibility: hidden !important; }',
-		clip: { x: 50, y: 56, width: 1220, height: 762.5 }
+		hide: 'header, a[href*="wa.me"], a[href*="whatsapp"] { visibility: hidden !important; }',
+		viewport: { width: 1920, height: 1000 },
+		clip: { x: 866, y: 162, width: 880, height: 550 }
 	},
 	'bernardita-desktop': { heading: /^How I can support you$/, above: 120 },
-	'santandrea-desktop': { heading: /^Azalea$/, above: 335 }
+	'santandrea-desktop': { heading: /^Azalea$/, above: 335 },
+	// In the small cards the phone covers the bottom left: a wider window leaves an empty margin there.
+	'hotel-vittoria-section': { heading: /^Sul sito ufficiale conviene$/, above: 130, ...leftMargin },
+	'borgo-antico-section': {
+		heading: /^11 appartamenti/,
+		above: 145,
+		...leftMargin,
+		viewport: { width: 2080, height: 900 }
+	},
+	'sitochefunziona-section': { heading: /^Dalla verifica/, above: 130, ...leftMargin },
+	'camerio-desktop': {
+		heading: /^Tariffe pronte/,
+		above: 420,
+		viewport: { width: 1760, height: 1100 },
+		clip: { x: 440, y: 275, width: 1060, height: 662.5 }
+	}
 };
 
 /** Scrolls the whole page first, so lazy images are loaded, then stops at the section. */
@@ -59,7 +85,11 @@ async function goToSection(page, { heading, above, hide = '' }) {
 		}
 	});
 	const title = page.locator('h1, h2, h3, h4').filter({ hasText: heading }).first();
-	await title.evaluate((el, d) => scrollTo(0, el.getBoundingClientRect().top + scrollY - d), above);
+	// Not window.scrollTo: on some sites the page scrolls inside the body.
+	await title.evaluate((el, d) => {
+		el.style.scrollMarginTop = `${d}px`;
+		el.scrollIntoView({ block: 'start' });
+	}, above);
 	await page.waitForTimeout(1500);
 }
 
@@ -73,6 +103,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 await Promise.all(
 	Object.entries(sites).flatMap(([id, url]) =>
 		Object.entries(devices)
+			.filter(([kind]) => kind !== 'section' || sections[`${id}-section`])
 			.filter(([kind]) =>
 				only.length ? only.includes(`${id}-${kind}`) : !manual.has(`${id}-${kind}`)
 			)
@@ -80,6 +111,7 @@ await Promise.all(
 				const section = sections[`${id}-${kind}`];
 				const context = await browser.newContext({
 					...device,
+					viewport: section?.viewport ?? device.viewport,
 					locale: 'it-IT',
 					reducedMotion: section ? 'reduce' : 'no-preference'
 				});

@@ -11,13 +11,15 @@ import { paths as joaquina } from './joaquina.js';
  *   hook: { it: string; en: string };
  *   study?: { it: string; en: string };
  *   fromScratch?: boolean;
+ *   section?: boolean;
  *   description: { it: string; en: string };
  * }} Project
  */
 
 /**
- * In page order: websites made for clients, then for his family's two businesses, then the companies he founded. Images live in /static/projects/{id}-{desktop|mobile}-{width}.webp
+ * In page order: websites made for clients, then for his family's two businesses, then the companies he founded. Images live in /static/projects/{id}-{desktop|section|mobile}-{width}.webp
  * (see scripts/capture-project-shots.mjs) and stage colours in app.css (.s-{id}).
+ * `section`: the header already shows this home page, so the card shows an inner part of it.
  * @type {Project[]}
  */
 export const projects = [
@@ -67,6 +69,7 @@ export const projects = [
 	},
 	{
 		id: 'hotel-vittoria',
+		section: true,
 		group: 'family',
 		role: {
 			it: 'Attività di famiglia: ne seguo gestione, finanza e tecnologia',
@@ -86,6 +89,7 @@ export const projects = [
 	},
 	{
 		id: 'borgo-antico',
+		section: true,
 		group: 'family',
 		role: {
 			it: 'Attività di famiglia: ne seguo gestione, finanza e tecnologia',
@@ -119,6 +123,7 @@ export const projects = [
 	},
 	{
 		id: 'sitochefunziona',
+		section: true,
 		group: 'own',
 		role: { it: 'Fondatore', en: 'Founder' },
 		url: 'https://www.sitochefunziona.it',

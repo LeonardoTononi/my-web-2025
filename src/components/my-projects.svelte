@@ -48,7 +48,7 @@
 	>
 		<Device
 			{project}
-			kind="desktop"
+			kind={project.section ? 'section' : 'desktop'}
 			sizes={big
 				? '(min-width: 1240px) 680px, (min-width: 761px) 52vw, 86vw'
 				: '(min-width: 1001px) 560px, (min-width: 761px) 50vw, 86vw'}
