@@ -12,11 +12,6 @@ export const pricing = {
 	it: {
 		title: 'Quanto costa un sito: prezzi e canone | Leonardo Tononi',
 		description: `Siti per piccole attività da ${it(start.setup)} una volta e ${it(start.month)} al mese. Tre piani, cosa comprendono, extra e condizioni.`,
-		teaser: {
-			title: 'Quanto costa un sito?',
-			text: `Da ${it(start.setup)} una volta e ${it(start.month)} al mese. Scegli la tua attività e vedi subito piano e prezzo.`,
-			more: 'Guarda i prezzi'
-		},
 		heading: 'Quanto costa',
 		lede: 'Il sito si paga una volta. Hosting e manutenzione si pagano ogni mese.',
 		choose: 'Che attività hai?',
@@ -171,11 +166,6 @@ export const pricing = {
 	en: {
 		title: 'What a website costs: prices and monthly fee | Leonardo Tononi',
 		description: `Websites for small businesses from ${en(start.setup)} one-off and ${en(start.month)} a month. Three plans, what they include, extras and terms.`,
-		teaser: {
-			title: 'What does a website cost?',
-			text: `From ${en(start.setup)} one-off and ${en(start.month)} a month. Choose your business and see the plan and price right away.`,
-			more: 'See the prices'
-		},
 		heading: 'What it costs',
 		lede: 'You pay for the website once. Hosting and maintenance are paid every month.',
 		choose: 'What kind of business do you run?',

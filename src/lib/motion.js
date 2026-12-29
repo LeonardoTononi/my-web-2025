@@ -43,6 +43,7 @@ export function startMotion() {
 	const nav = $('#nav');
 	const links = $$('.nav-links a');
 	const ind = $('.nav-ind');
+	// Prices is a page of its own: its link has no section here
 	const sections = links.map((a) => $('#' + a.dataset.s));
 	let activeIdx = -2;
 	let hoverIdx = -1;
@@ -86,7 +87,7 @@ export function startMotion() {
 		nav.classList.toggle('is-scrolled', scrollY > 24);
 		let idx = -1;
 		sections.forEach((s, i) => {
-			if (s.getBoundingClientRect().top < vh * 0.45) idx = i;
+			if (s && s.getBoundingClientRect().top < vh * 0.45) idx = i;
 		});
 		setActive(idx);
 	};
