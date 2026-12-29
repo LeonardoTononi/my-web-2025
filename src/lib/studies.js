@@ -4,7 +4,7 @@
  *   why?: { title: string; text: string };
  *   before?: { title: string; text: string; slider?: string; old: string; now: string; oldAlt: string; nowAlt: string };
  *   changes: { title: string; alt: string; caption: string; list: { title: string; text: string }[] };
- *   found?: { title: string; text: string; alt: string; caption: string };
+ *   found?: { title: string; text: string; alt: string; caption: string; map?: { place: string; alt: string } };
  *   revised: { title: string; from: string; to: string; fromLabel: string; toLabel: string; text: string };
  *   next: { title: string; text: string };
  * }} StudyCopy

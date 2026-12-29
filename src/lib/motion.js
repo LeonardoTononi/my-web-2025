@@ -27,9 +27,10 @@ export function startMotion() {
 	);
 	$$('[data-r]').forEach((el) => io.observe(el));
 
-	// The contact glow only drifts while it is on screen
-	const live = new IntersectionObserver(([e]) =>
-		e.target.classList.toggle('is-live', e.isIntersecting)
+	// The contact glow lights up and drifts only while it is on screen
+	const live = new IntersectionObserver(
+		([e]) => e.target.classList.toggle('is-live', e.isIntersecting),
+		{ rootMargin: '0px 0px -12% 0px' }
 	);
 	live.observe($('.contact-glow'));
 
@@ -43,6 +44,7 @@ export function startMotion() {
 	const nav = $('#nav');
 	const links = $$('.nav-links a');
 	const ind = $('.nav-ind');
+	// Prices is a page of its own: its link has no section here
 	const sections = links.map((a) => $('#' + a.dataset.s));
 	let activeIdx = -2;
 	let hoverIdx = -1;
@@ -86,7 +88,7 @@ export function startMotion() {
 		nav.classList.toggle('is-scrolled', scrollY > 24);
 		let idx = -1;
 		sections.forEach((s, i) => {
-			if (s.getBoundingClientRect().top < vh * 0.45) idx = i;
+			if (s && s.getBoundingClientRect().top < vh * 0.45) idx = i;
 		});
 		setActive(idx);
 	};
@@ -175,6 +177,17 @@ export function startMotion() {
 		{ signal }
 	);
 	addEventListener('load', kick, { signal });
+	// Back from a case study: no replay, straight to where the scroll position says
+	addEventListener(
+		'motion:settle',
+		() => {
+			measure();
+			[S.p, S.fill, ...S.st.flatMap((v) => [v.in, v.cover])].forEach((v) => (v[0] = v[1]));
+			cancelAnimationFrame(raf);
+			render();
+		},
+		{ signal }
+	);
 	kick();
 
 	// Pointer parallax on the hero cluster (fine pointers only)
@@ -228,8 +241,9 @@ export function startReveal() {
 		{ rootMargin: '0px 0px -8% 0px' }
 	);
 	document.querySelectorAll('[data-r]').forEach((el) => io.observe(el));
-	const glow = new IntersectionObserver(([e]) =>
-		e.target.classList.toggle('is-live', e.isIntersecting)
+	const glow = new IntersectionObserver(
+		([e]) => e.target.classList.toggle('is-live', e.isIntersecting),
+		{ rootMargin: '0px 0px -12% 0px' }
 	);
 	document.querySelectorAll('.contact-glow').forEach((el) => glow.observe(el));
 	const nav = document.querySelector('#nav');

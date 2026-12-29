@@ -7,6 +7,7 @@
 	let { copy, lang } = $props();
 
 	const own = projects.filter((p) => p.group === 'own');
+	const family = projects.filter((p) => p.group === 'family');
 	const clients = projects.filter((p) => p.group === 'client');
 </script>
 
@@ -39,18 +40,18 @@
 	</div>
 	<a
 		class="stage-devices"
-		href={project.url}
-		target="_blank"
-		rel="noopener"
+		href={project.study?.[lang] ?? project.url}
+		target={project.study ? undefined : '_blank'}
+		rel={project.study ? undefined : 'noopener'}
 		tabindex="-1"
 		aria-hidden="true"
 	>
 		<Device
 			{project}
-			kind="desktop"
+			kind={project.section ? 'section' : 'desktop'}
 			sizes={big
 				? '(min-width: 1240px) 680px, (min-width: 761px) 52vw, 86vw'
-				: '(min-width: 1001px) 380px, (min-width: 761px) 50vw, 86vw'}
+				: '(min-width: 1001px) 560px, (min-width: 761px) 50vw, 86vw'}
 			alt={copy.work.desktopAlt.replace('{name}', project.name)}
 		/>
 		<Device
@@ -69,6 +70,16 @@
 	</div>
 {/snippet}
 
+{#snippet cards(/** @type {import('$lib/projects.js').Project[]} */ list)}
+	<div class="cases wrap">
+		{#each list as project}
+			<article class="case s-{project.id}" id={project.id}>
+				{@render inside(project, false)}
+			</article>
+		{/each}
+	</div>
+{/snippet}
+
 <section class="work" id="work">
 	<div class="wrap section-head" data-r>
 		<h2>{copy.work.title}</h2>
@@ -79,21 +90,16 @@
 			{/each}
 		</ul>
 	</div>
-	{@render groupHead(copy.work.own)}
+	{@render groupHead(copy.work.client)}
 	<div class="stages wrap">
-		{#each own as project, i}
+		{#each clients as project, i}
 			<div class="stage-anchor" id={project.id}></div>
 			<article class="stage s-{project.id}" style="--i:{i}">
 				<div class="stage-card">{@render inside(project, true)}</div>
 			</article>
 		{/each}
 	</div>
-	{@render groupHead(copy.work.client)}
-	<div class="cases wrap">
-		{#each clients as project}
-			<article class="case s-{project.id}" id={project.id}>
-				{@render inside(project, false)}
-			</article>
-		{/each}
-	</div>
+	{@render cards(family)}
+	{@render groupHead(copy.work.own)}
+	{@render cards(own)}
 </section>

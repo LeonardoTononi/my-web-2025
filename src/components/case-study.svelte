@@ -10,6 +10,7 @@
 	import Device from './device.svelte';
 	import Footer from './footer.svelte';
 	import Icon from './icon.svelte';
+	import LakeMap from './lake-map.svelte';
 
 	/** @type {{ study: import('$lib/studies.js').Study; lang: import('$lib/content.js').Lang }} */
 	let { study, lang } = $props();
@@ -32,10 +33,10 @@
 <a class="skip" href="#main">{copy.skip}</a>
 <Navbar {copy} {lang} {paths} home={copy.path} />
 <main id="main" class="study">
-	<header class="wrap study-top">
+	<header class="study-top">
 		<div class="study-hero s-{project.id}">
 			<div class="study-intro">
-				<a class="study-back" href="{copy.path}#work">{t.all}</a>
+				<a class="study-back" href="{copy.path}#{project.id}">{t.all}</a>
 				<p class="study-name">{project.name}</p>
 				<h1>
 					{#each t.heading.split(/(?<=\.) /) as sentence}<span>{sentence}{' '}</span>{/each}
@@ -163,9 +164,14 @@
 
 	{#if t.found && study.foundMobile}
 		<section class="wrap study-block">
-			<div class="study-text" data-r>
-				<h2>{t.found.title}</h2>
-				<p>{t.found.text}</p>
+			<div class="found-head" data-r>
+				<div class="study-text">
+					<h2>{t.found.title}</h2>
+					<p>{t.found.text}</p>
+				</div>
+				{#if t.found.map}
+					<LakeMap name={project.name} {...t.found.map} />
+				{/if}
 			</div>
 			<figure class="study-shot" data-r>
 				<picture>

@@ -6,25 +6,75 @@ import { paths as joaquina } from './joaquina.js';
  *   id: string;
  *   url: string;
  *   name: string;
- *   group: 'own' | 'client';
+ *   group: 'client' | 'family' | 'own';
  *   role?: { it: string; en: string };
  *   hook: { it: string; en: string };
  *   study?: { it: string; en: string };
  *   fromScratch?: boolean;
+ *   section?: boolean;
  *   description: { it: string; en: string };
  * }} Project
  */
 
 /**
- * In page order: his own companies first, then websites made for clients. Images live in /static/projects/{id}-{desktop|mobile}-{width}.webp
+ * In page order: websites made for clients, then for his family's two businesses, then the companies he founded. Images live in /static/projects/{id}-{desktop|section|mobile}-{width}.webp
  * (see scripts/capture-project-shots.mjs) and stage colours in app.css (.s-{id}).
+ * `section`: the header already shows this home page, so the card shows an inner part of it.
  * @type {Project[]}
  */
 export const projects = [
 	{
+		id: 'joaquina',
+		group: 'client',
+		url: 'https://joaquinatrainer.com',
+		study: joaquina,
+		fromScratch: true,
+		name: 'Joaquina Trainer',
+		hook: {
+			it: 'I clienti la trovano anche su ChatGPT.',
+			en: 'Clients find her on ChatGPT too.'
+		},
+		description: {
+			it: 'Personal trainer a Barcellona. Prezzi chiari, e per iniziare basta un WhatsApp.',
+			en: 'Personal trainer in Barcelona. Clear prices, and one WhatsApp to get started.'
+		}
+	},
+	{
+		id: 'bernardita',
+		group: 'client',
+		url: 'https://terapiaconbernardita.com',
+		name: 'Terapia con Bernardita',
+		hook: {
+			it: 'La prima seduta si prenota online, senza telefonare.',
+			en: 'Book the first session online, no phone call.'
+		},
+		description: {
+			it: 'Terapia online in spagnolo e in inglese, con le tariffe già in chiaro.',
+			en: 'Online therapy in Spanish and English, with fees shown upfront.'
+		}
+	},
+	{
+		id: 'santandrea',
+		group: 'client',
+		url: 'https://www.residencesantandrea.it',
+		name: 'Residence Sant’Andrea',
+		hook: {
+			it: 'Sette appartamenti, sette pagine, tre lingue.',
+			en: 'Seven apartments, seven pages, three languages.'
+		},
+		description: {
+			it: 'Case arredate in affitto annuale a Salò e Gardone Riviera.',
+			en: 'Furnished homes for annual rent in Salò and Gardone Riviera.'
+		}
+	},
+	{
 		id: 'hotel-vittoria',
-		group: 'own',
-		role: { it: 'Responsabile gestione, finanza e tecnologia', en: 'Manager, CFO and CTO' },
+		section: true,
+		group: 'family',
+		role: {
+			it: 'Attività di famiglia: ne seguo gestione, finanza e tecnologia',
+			en: 'Family business: I look after management, finance and technology'
+		},
 		url: 'https://hotelvittoriamaderno.it',
 		study: hotelVittoria,
 		name: 'Hotel Vittoria',
@@ -39,8 +89,12 @@ export const projects = [
 	},
 	{
 		id: 'borgo-antico',
-		group: 'own',
-		role: { it: 'Responsabile gestione, finanza e tecnologia', en: 'Manager, CFO and CTO' },
+		section: true,
+		group: 'family',
+		role: {
+			it: 'Attività di famiglia: ne seguo gestione, finanza e tecnologia',
+			en: 'Family business: I look after management, finance and technology'
+		},
 		url: 'https://borgoanticoapartments.com',
 		name: 'Borgo Antico Apartments',
 		hook: {
@@ -69,6 +123,7 @@ export const projects = [
 	},
 	{
 		id: 'sitochefunziona',
+		section: true,
 		group: 'own',
 		role: { it: 'Fondatore', en: 'Founder' },
 		url: 'https://www.sitochefunziona.it',
@@ -80,50 +135,6 @@ export const projects = [
 		description: {
 			it: 'Siti per hotel, B&B e case vacanza. Parli sempre con me, dall’inizio alla fine.',
 			en: 'Websites for hotels, B&Bs and holiday homes. You always deal with me, from start to finish.'
-		}
-	},
-	{
-		id: 'santandrea',
-		group: 'client',
-		url: 'https://www.residencesantandrea.it',
-		name: 'Residence Sant’Andrea',
-		hook: {
-			it: 'Sette appartamenti, sette pagine, tre lingue.',
-			en: 'Seven apartments, seven pages, three languages.'
-		},
-		description: {
-			it: 'Case arredate in affitto annuale a Salò e Gardone Riviera.',
-			en: 'Furnished homes for annual rent in Salò and Gardone Riviera.'
-		}
-	},
-	{
-		id: 'bernardita',
-		group: 'client',
-		url: 'https://terapiaconbernardita.com',
-		name: 'Terapia con Bernardita',
-		hook: {
-			it: 'La prima seduta si prenota online, senza telefonare.',
-			en: 'Book the first session online, no phone call.'
-		},
-		description: {
-			it: 'Terapia online in spagnolo e in inglese, con le tariffe già in chiaro.',
-			en: 'Online therapy in Spanish and English, with fees shown upfront.'
-		}
-	},
-	{
-		id: 'joaquina',
-		group: 'client',
-		url: 'https://joaquinatrainer.com',
-		study: joaquina,
-		fromScratch: true,
-		name: 'Joaquina Trainer',
-		hook: {
-			it: 'I clienti la trovano anche su ChatGPT.',
-			en: 'Clients find her on ChatGPT too.'
-		},
-		description: {
-			it: 'Personal trainer a Barcellona. Prezzi chiari, e per iniziare basta un WhatsApp.',
-			en: 'Personal trainer in Barcelona. Clear prices, and one WhatsApp to get started.'
 		}
 	}
 ];

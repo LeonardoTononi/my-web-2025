@@ -1,5 +1,5 @@
 <script>
-	/** @type {{ name: 'arrow' | 'mail' | 'copy' | 'check' | 'lock' | 'linkedin' }} */
+	/** @type {{ name: 'arrow' | 'mail' | 'copy' | 'check' | 'lock' | 'download' | 'chevron' | 'linkedin' }} */
 	let { name } = $props();
 </script>
 
@@ -76,6 +76,28 @@
 			fill="none"
 			stroke="currentColor"
 			stroke-width="1.3"
+		/></svg
+	>
+{:else if name === 'chevron'}
+	<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"
+		><path
+			d="M5.5 8l4.5 4.5L14.5 8"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		/></svg
+	>
+{:else if name === 'download'}
+	<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"
+		><path
+			d="M10 3.5v9M6.2 9l3.8 3.8L13.8 9M4 16.5h12"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"
+			stroke-linejoin="round"
 		/></svg
 	>
 {:else}

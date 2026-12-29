@@ -1,10 +1,18 @@
+import { paths as agencies } from '$lib/agencies.js';
 import { content, siteUrl } from '$lib/content.js';
 import { paths as hotelVittoria } from '$lib/hotel-vittoria.js';
 import { paths as joaquina } from '$lib/joaquina.js';
+import { paths as pricing } from '$lib/pricing.js';
 
 export const prerender = true;
 
-const pages = [{ it: content.it.path, en: content.en.path }, hotelVittoria, joaquina];
+const pages = [
+	{ it: content.it.path, en: content.en.path },
+	hotelVittoria,
+	joaquina,
+	pricing,
+	agencies
+];
 
 export function GET() {
 	const urls = pages.flatMap((page) =>

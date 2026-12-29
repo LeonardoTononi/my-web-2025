@@ -8,9 +8,9 @@ export const content = {
 	it: {
 		path: '/',
 		locale: 'it_IT',
-		title: 'Leonardo Tononi | Siti web e consulenza AI per piccole attività',
+		title: 'Leonardo Tononi | Siti web su misura e consulenza AI',
 		description:
-			'Costruisco siti su misura e aiuto le piccole attività a inserire l’AI nel lavoro di tutti i giorni. Seguo gestione, finanza e tecnologia di due strutture sul Lago di Garda.',
+			'Costruisco siti su misura e ti aiuto a inserire l’AI nel lavoro di tutti i giorni. Seguo gestione, finanza e tecnologia di due strutture sul Lago di Garda.',
 		skip: 'Vai al contenuto',
 		nav: {
 			home: 'torna all’inizio',
@@ -18,16 +18,14 @@ export const content = {
 			write: 'Scrivimi',
 			label: 'Principale',
 			work: 'Lavori',
+			prices: 'Prezzi',
 			story: 'Storia',
 			contact: 'Contatti'
 		},
 		other: { lang: 'en', path: '/en/', short: 'EN', label: 'English' },
 		hero: {
 			seeWork: 'Guarda i lavori',
-			lines: [
-				'Aiuto le piccole attività a\u00a0stare al\u00a0passo.',
-				'Con siti su\u00a0misura e\u00a0AI.'
-			],
+			lines: ['Siti su\u00a0misura e\u00a0AI', 'per\u00a0la\u00a0tua attività.'],
 			lede: 'Sono Leonardo Tononi. Seguo gestione, finanza e tecnologia di due strutture sul Lago di Garda e ho fondato Camerio, un gestionale per hotel. Costruisco siti e ti aiuto a inserire l’AI nei sistemi che usi ogni giorno in azienda.'
 		},
 		work: {
@@ -39,14 +37,14 @@ export const content = {
 			desktopAlt: 'Home page di {name} su computer',
 			mobileAlt: 'Home page di {name} su telefono',
 			title: 'Lavori',
-			intro: 'Quattro attività mie e tre siti fatti per altri.',
+			intro: 'Cinque siti realizzati e due aziende mie.',
 			own: {
 				title: 'Le mie aziende',
-				text: 'Non faccio solo il sito: le seguo dall’interno.'
+				text: 'Le ho fondate io: un gestionale per hotel e un servizio di siti per chi ospita.'
 			},
 			client: {
-				title: 'Su commissione',
-				text: 'Siti su misura per piccole imprese e professionisti.'
+				title: 'Siti realizzati',
+				text: 'Per i clienti e per le due attività della mia famiglia.'
 			}
 		},
 		ai: {
@@ -125,7 +123,7 @@ export const content = {
 				},
 				{
 					label: 'Adesso.',
-					text: 'Torno in Italia per lavorare. Seguo Hotel Vittoria e Borgo Antico, sviluppo Camerio, costruisco siti per piccole attività e faccio consulenza su come inserire l’AI nei sistemi aziendali.'
+					text: 'Torno in Italia per lavorare. Seguo Hotel Vittoria e Borgo Antico, sviluppo Camerio, costruisco siti su misura e faccio consulenza su come inserire l’AI nei sistemi aziendali.'
 				}
 			]
 		},
@@ -141,9 +139,9 @@ export const content = {
 	en: {
 		path: '/en/',
 		locale: 'en_US',
-		title: 'Leonardo Tononi | Websites and AI consulting for small businesses',
+		title: 'Leonardo Tononi | Custom websites and AI consulting',
 		description:
-			'I build custom websites and help small businesses bring AI into their everyday work. I look after management, finance and technology for two places to stay on Lake Garda.',
+			'I build custom websites and help you bring AI into your everyday work. I look after management, finance and technology for two places to stay on Lake Garda.',
 		skip: 'Skip to content',
 		nav: {
 			home: 'back to top',
@@ -151,13 +149,14 @@ export const content = {
 			write: 'Email me',
 			label: 'Main',
 			work: 'Work',
+			prices: 'Prices',
 			story: 'Story',
 			contact: 'Contact'
 		},
 		other: { lang: 'it', path: '/', short: 'IT', label: 'Italiano' },
 		hero: {
 			seeWork: 'See the work',
-			lines: ['I help small businesses keep up.', 'With custom websites and AI.'],
+			lines: ['Custom websites and\u00a0AI', 'for your\u00a0business.'],
 			lede: 'I’m Leonardo Tononi. I look after management, finance and technology for two places to stay on Lake Garda, and I founded Camerio, a hotel management system. I build websites and help you bring AI into the systems your business uses every day.'
 		},
 		work: {
@@ -169,14 +168,14 @@ export const content = {
 			desktopAlt: '{name} home page on a computer',
 			mobileAlt: '{name} home page on a phone',
 			title: 'Work',
-			intro: 'Four businesses of my own, and three websites made for others.',
+			intro: 'Five websites I’ve built, and two companies of my own.',
 			own: {
 				title: 'My companies',
-				text: 'I don’t just build the website: I work on them from the inside.'
+				text: 'I founded both: a hotel management system and a website service for hosts.'
 			},
 			client: {
-				title: 'Made for clients',
-				text: 'Custom websites for small businesses and professionals.'
+				title: 'Websites I’ve built',
+				text: 'For clients, and for my family’s two businesses.'
 			}
 		},
 		ai: {
@@ -255,7 +254,7 @@ export const content = {
 				},
 				{
 					label: 'Now.',
-					text: 'I’m moving back to Italy to work. I help run Hotel Vittoria and Borgo Antico, develop Camerio, build websites for small businesses and advise on bringing AI into company systems.'
+					text: 'I’m moving back to Italy to work. I help run Hotel Vittoria and Borgo Antico, develop Camerio, build custom websites and advise on bringing AI into company systems.'
 				}
 			]
 		},

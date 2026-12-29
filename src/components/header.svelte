@@ -3,6 +3,7 @@
 	import { projects } from '$lib/projects.js';
 	import Device from './device.svelte';
 	import Icon from './icon.svelte';
+	import Light from './light.svelte';
 
 	/** @type {{ copy: import('$lib/content.js').Copy }} */
 	let { copy } = $props();
@@ -19,7 +20,8 @@
 	const phone = '(min-width: 761px) 13vw, (min-width: 460px) 180px, 39vw';
 </script>
 
-<section class="hero" id="top">
+<section class="hero has-light" id="top">
+	<Light />
 	<div class="wrap hero-copy">
 		<h1>
 			<span>{copy.hero.lines[0]}</span>
@@ -34,7 +36,6 @@
 		</div>
 	</div>
 	<div class="cluster-wrap" aria-hidden="true">
-		<div class="aurora"></div>
 		<!-- Phones only on small screens. What one layout hides is lazy, so it is never downloaded there. -->
 		<div class="cluster" id="cluster">
 			<div class="cluster-inner">

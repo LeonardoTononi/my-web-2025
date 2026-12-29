@@ -1,6 +1,6 @@
 # Leonardo Tononi
 
-> Builds custom websites and helps small businesses bring AI into their everyday systems. Looks after management, finance and technology for two places to stay on Lake Garda, and founded Camerio, a hotel management system.
+> Builds custom websites and helps businesses bring AI into their everyday systems. Looks after management, finance and technology for two places to stay on Lake Garda, and founded Camerio, a hotel management system.
 
 ## Pages
 
@@ -10,19 +10,26 @@
 - [Hotel Vittoria case study](https://www.leonardotononi.com/en/work/hotel-vittoria/): the website before, what changed and why
 - [Joaquina Trainer, caso di studio](https://www.leonardotononi.com/lavori/joaquina/): il sito costruito da zero, le pagine per ricerca e AI, i testi con la sua voce
 - [Joaquina Trainer case study](https://www.leonardotononi.com/en/work/joaquina/): the website built from scratch, pages for search and AI, copy in her voice
-
-## Own businesses
-
-- [Hotel Vittoria](https://hotelvittoriamaderno.it): 3-star hotel in Toscolano Maderno, Lake Garda
-- [Borgo Antico Apartments](https://borgoanticoapartments.com): holiday apartments on Lake Garda
-- [Camerio](https://www.camerio.it): management system for hotels, B&Bs and apartments
-- [SitoCheFunziona](https://www.sitochefunziona.it): websites for hotels, B&Bs and holiday homes
+- [Prezzi](https://www.leonardotononi.com/prezzi/): tre piani per piccole attività, canone, extra e condizioni
+- [Prices](https://www.leonardotononi.com/en/pricing/): three plans for small businesses, monthly fee, extras and terms
+- [Collaborazioni con agenzie](https://www.leonardotononi.com/agenzie/): siti per i clienti delle agenzie, commissioni, prezzi e regole
+- [Working with agencies](https://www.leonardotononi.com/en/agencies/): websites for agencies' clients, commissions, prices and rules
 
 ## Made for clients
 
 - [Residence Sant'Andrea](https://www.residencesantandrea.it): apartments for annual rent in Salò and Gardone Riviera
 - [Terapia con Bernardita](https://terapiaconbernardita.com): online therapy in Spanish and English
 - [Joaquina Trainer](https://joaquinatrainer.com): personal trainer in Barcelona
+
+## Made for the family businesses
+
+- [Hotel Vittoria](https://hotelvittoriamaderno.it): 3-star hotel in Toscolano Maderno, Lake Garda
+- [Borgo Antico Apartments](https://borgoanticoapartments.com): holiday apartments on Lake Garda
+
+## Companies he founded
+
+- [Camerio](https://www.camerio.it): management system for hotels, B&Bs and apartments
+- [SitoCheFunziona](https://www.sitochefunziona.it): websites for hotels, B&Bs and holiday homes
 
 ## Profiles
 

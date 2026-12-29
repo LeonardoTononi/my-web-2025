@@ -9,6 +9,7 @@
 	import MyProjects from './my-projects.svelte';
 	import Ai from './ai.svelte';
 	import About from './about.svelte';
+	import AgenciesTeaser from './agencies-teaser.svelte';
 	import Contact from './cta.svelte';
 	import Footer from './footer.svelte';
 
@@ -30,6 +31,7 @@
 	<MyProjects {copy} {lang} />
 	<Ai {copy} />
 	<About {copy} />
+	<AgenciesTeaser {lang} />
 	<Contact {copy} />
 </main>
 <Footer {copy} />
