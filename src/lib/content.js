@@ -40,14 +40,14 @@ export const content = {
 			desktopAlt: 'Home page di {name} su computer',
 			mobileAlt: 'Home page di {name} su telefono',
 			title: 'Lavori',
-			intro: 'Tre siti fatti per altri e quattro attività mie.',
+			intro: 'Cinque siti realizzati e due aziende mie.',
 			own: {
 				title: 'Le mie aziende',
-				text: 'Non faccio solo il sito: le seguo dall’interno.'
+				text: 'Le ho fondate io: un gestionale per hotel e un servizio di siti per chi ospita.'
 			},
 			client: {
-				title: 'Su commissione',
-				text: 'Siti su misura per piccole imprese e professionisti.'
+				title: 'Siti realizzati',
+				text: 'Per i clienti e per le due attività della mia famiglia.'
 			}
 		},
 		ai: {
@@ -171,14 +171,14 @@ export const content = {
 			desktopAlt: '{name} home page on a computer',
 			mobileAlt: '{name} home page on a phone',
 			title: 'Work',
-			intro: 'Three websites made for others, and four businesses of my own.',
+			intro: 'Five websites I’ve built, and two companies of my own.',
 			own: {
 				title: 'My companies',
-				text: 'I don’t just build the website: I work on them from the inside.'
+				text: 'I founded both: a hotel management system and a website service for hosts.'
 			},
 			client: {
-				title: 'Made for clients',
-				text: 'Custom websites for small businesses and professionals.'
+				title: 'Websites I’ve built',
+				text: 'For clients, and for my family’s two businesses.'
 			}
 		},
 		ai: {

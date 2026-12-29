@@ -860,7 +860,7 @@ h2 {
 	font-size: clamp(16px, 1.35vw, 19px);
 	color: var(--ink-2);
 }
-.stages + .group-head {
+.cases + .group-head {
 	padding-top: clamp(72px, 9vw, 130px);
 }
 .stage-copy .role {
@@ -869,7 +869,7 @@ h2 {
 	line-height: 1.35;
 }
 
-/* His own companies: same material as the stages, smaller footprint */
+/* Family businesses and his own companies: same material as the stages, smaller footprint */
 .cases {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));

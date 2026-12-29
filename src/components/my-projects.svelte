@@ -7,6 +7,7 @@
 	let { copy, lang } = $props();
 
 	const own = projects.filter((p) => p.group === 'own');
+	const family = projects.filter((p) => p.group === 'family');
 	const clients = projects.filter((p) => p.group === 'client');
 </script>
 
@@ -69,6 +70,16 @@
 	</div>
 {/snippet}
 
+{#snippet cards(/** @type {import('$lib/projects.js').Project[]} */ list)}
+	<div class="cases wrap">
+		{#each list as project}
+			<article class="case s-{project.id}" id={project.id}>
+				{@render inside(project, false)}
+			</article>
+		{/each}
+	</div>
+{/snippet}
+
 <section class="work" id="work">
 	<div class="wrap section-head" data-r>
 		<h2>{copy.work.title}</h2>
@@ -88,12 +99,7 @@
 			</article>
 		{/each}
 	</div>
+	{@render cards(family)}
 	{@render groupHead(copy.work.own)}
-	<div class="cases wrap">
-		{#each own as project}
-			<article class="case s-{project.id}" id={project.id}>
-				{@render inside(project, false)}
-			</article>
-		{/each}
-	</div>
+	{@render cards(own)}
 </section>

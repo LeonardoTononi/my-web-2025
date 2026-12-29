@@ -6,7 +6,7 @@ import { paths as joaquina } from './joaquina.js';
  *   id: string;
  *   url: string;
  *   name: string;
- *   group: 'own' | 'client';
+ *   group: 'client' | 'family' | 'own';
  *   role?: { it: string; en: string };
  *   hook: { it: string; en: string };
  *   study?: { it: string; en: string };
@@ -16,7 +16,7 @@ import { paths as joaquina } from './joaquina.js';
  */
 
 /**
- * In page order: websites made for clients first, then his own companies. Images live in /static/projects/{id}-{desktop|mobile}-{width}.webp
+ * In page order: websites made for clients, then for his family's two businesses, then the companies he founded. Images live in /static/projects/{id}-{desktop|mobile}-{width}.webp
  * (see scripts/capture-project-shots.mjs) and stage colours in app.css (.s-{id}).
  * @type {Project[]}
  */
@@ -67,8 +67,11 @@ export const projects = [
 	},
 	{
 		id: 'hotel-vittoria',
-		group: 'own',
-		role: { it: 'Responsabile gestione, finanza e tecnologia', en: 'Manager, CFO and CTO' },
+		group: 'family',
+		role: {
+			it: 'Attività di famiglia: ne seguo gestione, finanza e tecnologia',
+			en: 'Family business: I look after management, finance and technology'
+		},
 		url: 'https://hotelvittoriamaderno.it',
 		study: hotelVittoria,
 		name: 'Hotel Vittoria',
@@ -83,8 +86,11 @@ export const projects = [
 	},
 	{
 		id: 'borgo-antico',
-		group: 'own',
-		role: { it: 'Responsabile gestione, finanza e tecnologia', en: 'Manager, CFO and CTO' },
+		group: 'family',
+		role: {
+			it: 'Attività di famiglia: ne seguo gestione, finanza e tecnologia',
+			en: 'Family business: I look after management, finance and technology'
+		},
 		url: 'https://borgoanticoapartments.com',
 		name: 'Borgo Antico Apartments',
 		hook: {
