@@ -2956,40 +2956,69 @@ html:not(.js) :is(.chips, .summary, .toggle, .plan-badge) {
 	}
 }
 
-/* Lake Garda: its shoreline spreads into the empty space around the opening (scripts/draw-lake-lines.mjs) */
-.has-lake {
+/* Soft blue light on both sides of a page opening, clear behind the copy */
+.has-light {
 	position: relative;
 	isolation: isolate;
 }
-.lake {
+.light {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: -1;
+	height: 760px;
+	pointer-events: none;
+	background: radial-gradient(46% 62% at 0% 30%, rgba(16, 180, 200, 0.2), transparent),
+		radial-gradient(46% 62% at 100% 22%, rgba(11, 116, 196, 0.18), transparent);
+	mask-image: linear-gradient(#000 40%, transparent);
+}
+@media (max-width: 760px) {
+	/* Two wide pools at different heights: side by side they would leave a white column */
+	.light {
+		background: radial-gradient(110% 38% at 0% 8%, rgba(16, 180, 200, 0.2), transparent),
+			radial-gradient(110% 38% at 100% 44%, rgba(11, 116, 196, 0.14), transparent);
+	}
+}
+/* On short openings the light runs on under the section that follows */
+.has-light + * {
+	position: relative;
+}
+
+/* Lake map beside the text on the events of the lake: it fills the empty half on wide screens */
+.lake-map {
 	display: none;
 }
-@media (min-width: 761px) {
-	/* One colour: the page glow and the projects already bring all the others */
-	.lake {
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		display: block;
-		pointer-events: none;
-		background: var(--lake);
-		opacity: 0.3;
-		mask-image: url('/lake.svg'),
-			radial-gradient(max(30vw, 400px) 380px at 50% 330px, transparent 78%, #000 135%),
-			linear-gradient(#000 45%, transparent 92%);
-		mask-size:
-			max(100%, 1500px) auto,
-			100% 100%,
-			100% 100%;
-		mask-position: 50% 0;
-		mask-composite: intersect;
-		mask-repeat: no-repeat;
+@media (min-width: 1001px) {
+	.found-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 40px;
 	}
-	/* The opening of the prices page is short: the lines run on beside the choices */
-	.has-lake:has(+ .picker) .lake {
-		bottom: -280px;
-	}
-	.picker {
+	.lake-map {
 		position: relative;
+		flex: none;
+		display: block;
+		/* Uses the space above the heading, so the section grows as little as possible */
+		margin: calc(-1 * min(120px, 7.5vw)) clamp(0px, 5vw, 72px) -16px 0;
+		padding-left: 110px;
+	}
+	.lake-map svg {
+		display: block;
+	}
+	.lake-map figcaption {
+		position: absolute;
+		right: calc(100% - 138px);
+		top: 207px;
+		translate: 0 -50%;
+		text-align: right;
+		font-size: 15px;
+		line-height: 1.3;
+		white-space: nowrap;
+		color: var(--ink-2);
+	}
+	.lake-map strong {
+		display: block;
+		font-weight: 600;
+		color: var(--ink);
 	}
 }

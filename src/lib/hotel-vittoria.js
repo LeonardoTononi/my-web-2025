@@ -56,7 +56,11 @@ export const hotelVittoria = {
 			text: 'Il vecchio sito aveva home, camere e come arrivare. Mancavano molte informazioni, e Google e l’AI avevano poco da leggere. Ora ogni tipo di camera ha la sua pagina, e ce l’hanno anche colazione, animali, piscine e condizioni. Così chi cerca trova la risposta, ovunque la cerchi.',
 			alt: 'La pagina Eventi sul Lago di Garda: ricerca, filtri per tipo e calendario, 95 eventi in programma',
 			caption:
-				'C’è anche una pagina eventi: concerti, sagre e mercati sul lago, per sapere cosa fare in zona. A dicembre 2026 ne elenca 95.'
+				'C’è anche una pagina eventi: concerti, sagre e mercati sul lago, per sapere cosa fare in zona. A dicembre 2026 ne elenca 95.',
+			map: {
+				place: 'Toscolano Maderno',
+				alt: 'Mappa del Lago di Garda: Hotel Vittoria è a Toscolano Maderno, sulla sponda ovest'
+			}
 		},
 		revised: {
 			title: 'Ho abbassato la promessa.',
@@ -117,7 +121,11 @@ export const hotelVittoria = {
 			text: 'The old website had a home page, rooms and how to get there. A lot of information was missing, and Google and AI had little to read. Now every room type has its own page, and so do breakfast, pets, pools and booking terms. So people find the answer, wherever they look for it.',
 			alt: 'The Lake Garda events page: search, filters by type and a calendar, 95 events listed',
 			caption:
-				'There is an events page too: concerts, festivals and markets on the lake, so guests know what is on nearby. In December 2026 it lists 95.'
+				'There is an events page too: concerts, festivals and markets on the lake, so guests know what is on nearby. In December 2026 it lists 95.',
+			map: {
+				place: 'Toscolano Maderno',
+				alt: 'Map of Lake Garda: Hotel Vittoria is in Toscolano Maderno, on the western shore'
+			}
 		},
 		revised: {
 			title: 'I lowered the promise.',
