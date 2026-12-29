@@ -48,13 +48,12 @@ const leftMargin = {
 
 // Shots of an inner section: the heading to look for, how far above it the picture starts, and an optional window size and crop.
 const sections = {
-	// The pyramid alone, on the left: on phones the phone frame covers the right side of the picture.
+	// The steps are on the left: on phones the phone frame covers the right side of the picture.
 	'joaquina-desktop': {
-		heading: /^Smart Training\s*Method$/,
-		above: 300,
-		hide: 'header, a[href*="wa.me"], a[href*="whatsapp"] { visibility: hidden !important; }',
-		viewport: { width: 1920, height: 1000 },
-		clip: { x: 866, y: 162, width: 880, height: 550 }
+		heading: /^Cómo funciona$/,
+		above: 100,
+		hide: 'a[href*="wa.me"], a[href*="whatsapp"] { visibility: hidden !important; }',
+		clip: { x: 96, y: 0, width: 1248, height: 780 }
 	},
 	'bernardita-desktop': { heading: /^How I can support you$/, above: 120 },
 	'santandrea-desktop': { heading: /^Azalea$/, above: 335 },
