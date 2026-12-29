@@ -40,9 +40,9 @@
 	</div>
 	<a
 		class="stage-devices"
-		href={project.url}
-		target="_blank"
-		rel="noopener"
+		href={project.study?.[lang] ?? project.url}
+		target={project.study ? undefined : '_blank'}
+		rel={project.study ? undefined : 'noopener'}
 		tabindex="-1"
 		aria-hidden="true"
 	>

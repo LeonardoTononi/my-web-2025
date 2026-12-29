@@ -185,6 +185,17 @@ export function startMotion() {
 		{ signal }
 	);
 	addEventListener('load', kick, { signal });
+	// Back from a case study: no replay, straight to where the scroll position says
+	addEventListener(
+		'motion:settle',
+		() => {
+			measure();
+			[S.p, S.fill, ...S.st.flatMap((v) => [v.in, v.cover])].forEach((v) => (v[0] = v[1]));
+			cancelAnimationFrame(raf);
+			render();
+		},
+		{ signal }
+	);
 	kick();
 
 	// Pointer parallax on the hero cluster (fine pointers only)

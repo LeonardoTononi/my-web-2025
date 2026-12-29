@@ -2186,9 +2186,6 @@ h2 {
 .stage-link:hover {
 	text-decoration-color: currentColor;
 }
-.study-top {
-	padding-top: 104px;
-}
 .study-hero {
 	--in: 1;
 	--in2: 1;
@@ -2196,8 +2193,10 @@ h2 {
 	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
 	align-items: center;
 	gap: clamp(40px, 6vw, 88px);
-	padding: clamp(36px, 5vw, 72px) clamp(24px, 4.4vw, 60px) clamp(64px, 7vw, 96px);
-	border-radius: 40px;
+	/* Edge to edge: the card from the home page, grown to fill the screen (see .is-zooming) */
+	min-height: min(92svh, 860px);
+	padding: 120px max(24px, calc((100% - 1240px) / 2)) clamp(72px, 8vw, 110px);
+	border-radius: 0 0 40px 40px;
 	overflow: hidden;
 	color: #fff;
 	background: radial-gradient(46% 70% at 74% 60%, var(--glow) 0%, var(--glow2) 38%, transparent 78%),
@@ -2206,6 +2205,10 @@ h2 {
 .study-intro {
 	position: relative;
 	z-index: 2;
+}
+.study-intro > p {
+	/* Clear of the phone, which leans out of its column */
+	max-width: 25em;
 }
 .study-intro h1 {
 	max-width: none;
@@ -2397,15 +2400,21 @@ h2 {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
-@media (max-width: 760px) {
-	.study-top {
-		padding-top: 84px;
+@media (min-width: 761px) and (max-width: 1000px) {
+	/* The phone leans out to the right here: keep it off the edge of the screen */
+	.study-hero {
+		padding-right: 52px;
 	}
+}
+@media (max-width: 760px) {
 	.study-hero,
 	.revised dl {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	.study-hero,
+	.study-hero {
+		padding-top: 92px;
+		border-radius: 0 0 30px 30px;
+	}
 	.revised {
 		border-radius: 30px;
 	}
@@ -3079,5 +3088,113 @@ html:not(.js) :is(.chips, .summary, .toggle, .plan-badge) {
 		display: block;
 		font-weight: 600;
 		color: var(--ink);
+	}
+}
+
+/* A card opens into its case study: the card grows to the edges, its screens travel with it (lib/zoom.js) */
+.is-zooming {
+	--zoom: 0.68s;
+	--zoom-ease: cubic-bezier(0.32, 0.72, 0, 1);
+	scroll-behavior: auto;
+}
+.is-zooming .nav {
+	view-transition-name: site-nav;
+}
+.is-zooming::view-transition-group(*) {
+	animation-duration: var(--zoom);
+	animation-timing-function: var(--zoom-ease);
+}
+/* The new picture fades in over the old one, so the card never turns see-through on the way */
+.is-zooming::view-transition-old(work-card),
+.is-zooming::view-transition-old(work-browser),
+.is-zooming::view-transition-old(work-phone) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+.is-zooming::view-transition-new(work-card),
+.is-zooming::view-transition-new(work-browser),
+.is-zooming::view-transition-new(work-phone) {
+	animation: zoom-in-view 0.32s linear both;
+	mix-blend-mode: normal;
+}
+.is-zooming::view-transition-old(work-card),
+.is-zooming::view-transition-new(work-card) {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.is-zooming::view-transition-image-pair(work-card),
+.is-zooming::view-transition-group-children(work-card) {
+	overflow: clip;
+	border-radius: 0 0 40px 40px;
+	animation: zoom-corners var(--zoom) var(--zoom-ease) both;
+}
+.is-closing::view-transition-image-pair(work-card),
+.is-closing::view-transition-group-children(work-card) {
+	border-radius: 36px;
+	animation-name: zoom-corners-back;
+}
+/* Texts keep their size: one leaves, then the other arrives */
+.is-zooming::view-transition-old(work-copy),
+.is-zooming::view-transition-new(work-copy) {
+	width: auto;
+	height: auto;
+	mix-blend-mode: normal;
+}
+.is-zooming::view-transition-old(work-copy) {
+	animation: zoom-out-of-view 0.14s linear both;
+}
+.is-zooming::view-transition-new(work-copy) {
+	animation: zoom-in-view 0.34s ease-out 0.24s both;
+}
+/* The rest of the page slips past the camera */
+.is-zooming::view-transition-old(root),
+.is-zooming::view-transition-new(root) {
+	transform-origin: var(--zoom-x) var(--zoom-y);
+}
+.is-zooming::view-transition-old(root) {
+	animation:
+		zoom-out-of-view 0.3s linear both,
+		zoom-past var(--zoom) var(--zoom-ease) both;
+}
+.is-zooming::view-transition-new(root) {
+	animation: zoom-in-view 0.4s linear 0.12s both;
+}
+.is-closing::view-transition-old(root) {
+	animation: zoom-out-of-view 0.24s linear both;
+}
+.is-closing::view-transition-new(root) {
+	animation:
+		zoom-in-view 0.4s linear 0.1s both,
+		zoom-back var(--zoom) var(--zoom-ease) both;
+}
+@keyframes zoom-corners {
+	from {
+		border-radius: 36px;
+	}
+}
+@keyframes zoom-corners-back {
+	from {
+		border-radius: 0 0 40px 40px;
+	}
+}
+@keyframes zoom-in-view {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes zoom-out-of-view {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes zoom-back {
+	from {
+		transform: scale(1.1);
+	}
+}
+@keyframes zoom-past {
+	to {
+		transform: scale(1.1);
 	}
 }

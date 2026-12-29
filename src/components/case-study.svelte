@@ -33,10 +33,10 @@
 <a class="skip" href="#main">{copy.skip}</a>
 <Navbar {copy} {lang} {paths} home={copy.path} />
 <main id="main" class="study">
-	<header class="wrap study-top">
+	<header class="study-top">
 		<div class="study-hero s-{project.id}">
 			<div class="study-intro">
-				<a class="study-back" href="{copy.path}#work">{t.all}</a>
+				<a class="study-back" href="{copy.path}#{project.id}">{t.all}</a>
 				<p class="study-name">{project.name}</p>
 				<h1>
 					{#each t.heading.split(/(?<=\.) /) as sentence}<span>{sentence}{' '}</span>{/each}
