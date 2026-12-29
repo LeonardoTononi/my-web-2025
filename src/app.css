@@ -1402,6 +1402,8 @@ h2 {
 	height: 86%;
 	z-index: -1;
 	filter: blur(56px);
+	/* Faint, so the email address stays the strongest thing here */
+	opacity: 0.3;
 }
 .contact-glow i {
 	position: absolute;
@@ -1766,7 +1768,7 @@ h2 {
 	}
 	.contact-panel {
 		border-radius: 32px;
-		padding: 52px 18px 170px;
+		padding: 52px 18px 96px;
 	}
 	.contact-glow {
 		inset: auto -12% -10% -12%;
@@ -2950,7 +2952,7 @@ html:not(.js) :is(.chips, .summary, .toggle, .plan-badge) {
 	}
 }
 
-/* Lake Garda: its shoreline spreads into the empty space around the copy (scripts/draw-lake-lines.mjs) */
+/* Lake Garda: its shoreline spreads into the empty space around the opening (scripts/draw-lake-lines.mjs) */
 .has-lake {
 	position: relative;
 	isolation: isolate;
@@ -2959,32 +2961,15 @@ html:not(.js) :is(.chips, .summary, .toggle, .plan-badge) {
 	display: none;
 }
 @media (min-width: 761px) {
+	/* One colour: the page glow and the projects already bring all the others */
 	.lake {
 		position: absolute;
 		inset: 0;
 		z-index: -1;
 		display: block;
-		overflow: hidden;
 		pointer-events: none;
-		opacity: 0.5;
-		mask-composite: intersect;
-		mask-repeat: no-repeat;
-	}
-	/* The colours of the page glow, seen through the lines */
-	.lake i {
-		position: absolute;
-		inset: 0 -40%;
-		background: linear-gradient(
-			100deg,
-			#f0608c 8%,
-			#8fae1b 24%,
-			#10b4c8 40%,
-			#4a66ff 56%,
-			#8a55e6 68%,
-			#ff8028 88%
-		);
-	}
-	.lake-top {
+		background: var(--lake);
+		opacity: 0.3;
 		mask-image: url('/lake.svg'),
 			radial-gradient(max(30vw, 400px) 380px at 50% 330px, transparent 78%, #000 135%),
 			linear-gradient(#000 45%, transparent 92%);
@@ -2993,48 +2978,14 @@ html:not(.js) :is(.chips, .summary, .toggle, .plan-badge) {
 			100% 100%,
 			100% 100%;
 		mask-position: 50% 0;
+		mask-composite: intersect;
+		mask-repeat: no-repeat;
 	}
 	/* The opening of the prices page is short: the lines run on beside the choices */
-	.has-lake:has(+ .picker) .lake-top {
+	.has-lake:has(+ .picker) .lake {
 		bottom: -280px;
 	}
 	.picker {
 		position: relative;
-	}
-	.lake-sides {
-		display: none;
-	}
-}
-/* Narrower screens have no margins to fill */
-@media (min-width: 1440px) {
-	.lake-sides {
-		display: block;
-		mask-image: url('/lake.svg'),
-			linear-gradient(
-				90deg,
-				#000,
-				transparent calc(50% - 630px),
-				transparent calc(50% + 630px),
-				#000
-			),
-			linear-gradient(transparent, #000 35%, #000 60%, transparent);
-		mask-size:
-			max(190%, 2800px) auto,
-			100% 100%,
-			100% 100%;
-		mask-position: 50% 50%;
-	}
-}
-@media (min-width: 1001px) and (hover: hover) {
-	.hero .lake i {
-		animation: lake-light 26s ease-in-out infinite alternate;
-	}
-}
-@keyframes lake-light {
-	from {
-		transform: translateX(-20%);
-	}
-	to {
-		transform: translateX(20%);
 	}
 }
