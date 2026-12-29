@@ -50,7 +50,7 @@
 			kind="desktop"
 			sizes={big
 				? '(min-width: 1240px) 680px, (min-width: 761px) 52vw, 86vw'
-				: '(min-width: 1001px) 380px, (min-width: 761px) 50vw, 86vw'}
+				: '(min-width: 1001px) 560px, (min-width: 761px) 50vw, 86vw'}
 			alt={copy.work.desktopAlt.replace('{name}', project.name)}
 		/>
 		<Device
@@ -79,18 +79,18 @@
 			{/each}
 		</ul>
 	</div>
-	{@render groupHead(copy.work.own)}
+	{@render groupHead(copy.work.client)}
 	<div class="stages wrap">
-		{#each own as project, i}
+		{#each clients as project, i}
 			<div class="stage-anchor" id={project.id}></div>
 			<article class="stage s-{project.id}" style="--i:{i}">
 				<div class="stage-card">{@render inside(project, true)}</div>
 			</article>
 		{/each}
 	</div>
-	{@render groupHead(copy.work.client)}
+	{@render groupHead(copy.work.own)}
 	<div class="cases wrap">
-		{#each clients as project}
+		{#each own as project}
 			<article class="case s-{project.id}" id={project.id}>
 				{@render inside(project, false)}
 			</article>

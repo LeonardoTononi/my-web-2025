@@ -642,8 +642,8 @@ h2 {
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 8px;
-	/* Breaks after his own four companies on wide screens */
-	max-width: 780px;
+	/* Breaks after the three client websites on wide screens */
+	max-width: 700px;
 	margin: 28px auto 0;
 }
 .jump a {
@@ -866,10 +866,10 @@ h2 {
 	line-height: 1.35;
 }
 
-/* Client websites: same material as the stages, smaller footprint */
+/* His own companies: same material as the stages, smaller footprint */
 .cases {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 20px;
 }
 .case {
@@ -899,6 +899,9 @@ h2 {
 .case .stage-copy p {
 	margin-top: 12px;
 	font-size: 16px;
+}
+.case .stage-copy .role {
+	margin-top: 4px;
 }
 .case .stage-copy .hook {
 	margin-top: 14px;
@@ -935,14 +938,15 @@ h2 {
 	.case .stage-copy .btn {
 		margin-top: auto;
 	}
+	/* The card cuts the screens, so his own companies stay smaller than the client websites */
 	.case .stage-devices {
+		height: 264px;
 		margin-top: 0;
+		padding-bottom: 0;
 	}
-}
-@media (min-width: 1001px) and (max-width: 1120px) {
-	.case .stage-copy .btn {
-		padding-inline: 13px;
-		font-size: 14px;
+	.case .stage-devices .phone {
+		top: 56px;
+		bottom: auto;
 	}
 }
 @media (max-width: 1000px) {

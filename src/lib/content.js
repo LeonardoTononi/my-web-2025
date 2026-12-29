@@ -40,7 +40,7 @@ export const content = {
 			desktopAlt: 'Home page di {name} su computer',
 			mobileAlt: 'Home page di {name} su telefono',
 			title: 'Lavori',
-			intro: 'Quattro attività mie e tre siti fatti per altri.',
+			intro: 'Tre siti fatti per altri e quattro attività mie.',
 			own: {
 				title: 'Le mie aziende',
 				text: 'Non faccio solo il sito: le seguo dall’interno.'
@@ -171,7 +171,7 @@ export const content = {
 			desktopAlt: '{name} home page on a computer',
 			mobileAlt: '{name} home page on a phone',
 			title: 'Work',
-			intro: 'Four businesses of my own, and three websites made for others.',
+			intro: 'Three websites made for others, and four businesses of my own.',
 			own: {
 				title: 'My companies',
 				text: 'I don’t just build the website: I work on them from the inside.'
