@@ -100,27 +100,37 @@ export const pricing = {
 		note: 'Prezzi IVA esclusa, se dovuta, e dominio escluso. Contratto di 12 mesi, anche se paghi ogni mese; poi continua di mese in mese, con 30 giorni di preavviso. Metà del sito alla partenza, metà quando va online.',
 		always: {
 			title: 'Sempre compreso',
-			list: [
-				'Testi: i tuoi, o preparati con l’AI',
-				'WhatsApp, mappa e orari',
-				'Aiuto a comprare il dominio, che resta tuo',
-				'Hosting, certificato SSL e backup',
-				'Pensato prima per il telefono',
-				'Prezzi e orari leggibili da Google e dall’AI',
-				'Aggiornamenti e riparazione dei guasti',
-				'Assistenza diretta con me'
+			groups: [
+				{
+					name: 'Nel prezzo del sito',
+					list: [
+						'Testi: i tuoi, o preparati con l’AI',
+						'WhatsApp, mappa e orari',
+						'Aiuto a comprare il dominio, che resta tuo',
+						'Pensato prima per il telefono',
+						'Prezzi e orari leggibili da Google e dall’AI'
+					]
+				},
+				{
+					name: 'Nel canone',
+					list: [
+						'Hosting, certificato SSL e backup',
+						'Aggiornamenti e riparazione dei guasti',
+						'Assistenza diretta con me'
+					]
+				}
 			]
 		},
 		extrasTitle: 'Se ti serve altro',
 		from: 'da',
 		extras: [
-			'Pagina in più',
-			'Lingua in più, fino a 5 pagine',
-			'Lingua in più, fino a 10 pagine',
-			'Menu, listino, vetrina o prenotazioni in più',
-			'Scheda Google, se non è compresa',
-			'Email con il tuo dominio, configurazione',
-			'Lavori fuori piano'
+			{ name: 'Pagina in più' },
+			{ name: 'Lingua in più', detail: 'fino a 5 pagine' },
+			{ name: 'Lingua in più', detail: 'fino a 10 pagine' },
+			{ name: 'Menu, listino, vetrina o prenotazioni', detail: 'uno in più' },
+			{ name: 'Scheda Google', detail: 'se non è compresa' },
+			{ name: 'Email con il tuo dominio', detail: 'configurazione' },
+			{ name: 'Lavori fuori piano', detail: 'ti dico prima quanto costano' }
 		],
 		extrasNote:
 			'I servizi esterni, come agenda, prenotazione dei tavoli e caselle email, li paghi al fornitore.',
@@ -255,27 +265,37 @@ export const pricing = {
 		note: 'Prices exclude VAT, where due, and the domain. 12-month contract, even if you pay monthly; then it continues month by month, with 30 days’ notice. Half of the website at the start, half when it goes online.',
 		always: {
 			title: 'Always included',
-			list: [
-				'Copy: yours, or prepared with AI',
-				'WhatsApp, map and opening hours',
-				'Help buying the domain, which stays yours',
-				'Hosting, SSL certificate and backups',
-				'Designed for phones first',
-				'Prices and hours that Google and AI can read',
-				'Updates and fixes',
-				'Direct support from me'
+			groups: [
+				{
+					name: 'In the price of the website',
+					list: [
+						'Copy: yours, or prepared with AI',
+						'WhatsApp, map and opening hours',
+						'Help buying the domain, which stays yours',
+						'Designed for phones first',
+						'Prices and hours that Google and AI can read'
+					]
+				},
+				{
+					name: 'In the fee',
+					list: [
+						'Hosting, SSL certificate and backups',
+						'Updates and fixes',
+						'Direct support from me'
+					]
+				}
 			]
 		},
 		extrasTitle: 'If you need more',
 		from: 'from',
 		extras: [
-			'Extra page',
-			'Extra language, up to 5 pages',
-			'Extra language, up to 10 pages',
-			'Extra menu, price list, showcase or bookings',
-			'Google Business Profile, if not included',
-			'Email on your domain, setup',
-			'Work outside the plan'
+			{ name: 'Extra page' },
+			{ name: 'Extra language', detail: 'up to 5 pages' },
+			{ name: 'Extra language', detail: 'up to 10 pages' },
+			{ name: 'Menu, price list, showcase or bookings', detail: 'one more' },
+			{ name: 'Google Business Profile', detail: 'if not included' },
+			{ name: 'Email on your domain', detail: 'setup' },
+			{ name: 'Work outside the plan', detail: 'I tell you the cost first' }
 		],
 		extrasNote:
 			'You pay external services, such as calendars, table bookings and mailboxes, directly to the provider.',

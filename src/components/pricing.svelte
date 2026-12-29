@@ -176,26 +176,39 @@
 		</p>
 	</section>
 
-	<section class="wrap study-block study-text" data-r>
-		<h2>{t.always.title}</h2>
-		<ul class="included">
-			{#each t.always.list as item}<li><Icon name="check" />{item}</li>{/each}
-		</ul>
-	</section>
-
-	<section class="wrap study-block study-text" data-r>
-		<h2>{t.extrasTitle}</h2>
-		<div class="extras">
-			<dl>
-				{#each extras as extra, i}
+	<section class="wrap study-block" data-r>
+		<div class="included">
+			<h2>{t.always.title}</h2>
+			<div class="included-groups">
+				{#each t.always.groups as group}
 					<div>
-						<dt>{t.extras[i]}</dt>
-						<dd>{extra.from ? `${t.from} ` : ''}{euro(extra.price, lang)}</dd>
+						<h3>{group.name}</h3>
+						<ul>
+							{#each group.list as item}<li><Icon name="check" />{item}</li>{/each}
+						</ul>
 					</div>
 				{/each}
-			</dl>
-			<p class="plans-note">{t.extrasNote}</p>
+			</div>
 		</div>
+	</section>
+
+	<section class="wrap study-block extras" data-r>
+		<h2>{t.extrasTitle}</h2>
+		<dl>
+			{#each extras as extra, i}
+				<div>
+					<dt>
+						{t.extras[i].name}
+						{#if t.extras[i].detail}<span>{t.extras[i].detail}</span>{/if}
+					</dt>
+					<dd>
+						{#if extra.from}<small>{t.from}</small>{/if}
+						{euro(extra.price, lang)}
+					</dd>
+				</div>
+			{/each}
+		</dl>
+		<p class="plans-note">{t.extrasNote}</p>
 	</section>
 
 	<section class="wrap study-block study-text" data-r>
