@@ -36,7 +36,6 @@
 		</div>
 	</div>
 	<div class="cluster-wrap" aria-hidden="true">
-		<div class="aurora"><i></i></div>
 		<!-- Phones only on small screens. What one layout hides is lazy, so it is never downloaded there. -->
 		<div class="cluster" id="cluster">
 			<div class="cluster-inner">

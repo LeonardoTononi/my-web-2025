@@ -33,19 +33,11 @@ export function startMotion() {
 		{ rootMargin: '0px 0px -12% 0px' }
 	);
 	live.observe($('.contact-glow'));
-	// The glow under the devices opens once, when it is reached
-	const bloom = new IntersectionObserver(([e]) => {
-		if (!e.isIntersecting) return;
-		$('.aurora').classList.add('is-live');
-		bloom.disconnect();
-	});
-	bloom.observe($('.aurora i'));
 
 	const cleanup = () => {
 		abort.abort();
 		io.disconnect();
 		live.disconnect();
-		bloom.disconnect();
 	};
 
 	// Nav: active link + sliding indicator

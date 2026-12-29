@@ -430,19 +430,6 @@ h1 span {
 	position: relative;
 	margin-top: clamp(48px, 6vw, 84px);
 }
-.aurora {
-	position: absolute;
-	inset: 8% 0 -20%;
-	z-index: 0;
-	filter: blur(48px);
-	background: radial-gradient(22% 34% at 6% 52%, #f0608c, transparent 72%),
-		radial-gradient(24% 38% at 24% 70%, #a6d01e, transparent 72%),
-		radial-gradient(30% 44% at 46% 74%, #10c4de, transparent 72%),
-		radial-gradient(26% 40% at 68% 72%, #4a66ff, transparent 72%),
-		radial-gradient(24% 38% at 92% 56%, #ff8028, transparent 70%);
-	-webkit-mask-image: linear-gradient(transparent 0, #000 45%, #000 70%, transparent 100%);
-	mask-image: linear-gradient(transparent 0, #000 45%, #000 70%, transparent 100%);
-}
 .cluster {
 	--u: min(1vw, 13.2px);
 	--p: 0;
@@ -1668,10 +1655,6 @@ h2 {
 	.c-phone-r {
 		transform: translate3d(calc(var(--u) * 17.5 + var(--p) * var(--u) * 1.5), 0, 0)
 			rotate(calc(8deg - var(--p) * 4deg));
-	}
-	.aurora {
-		filter: blur(34px);
-		inset: 10% -10% -14%;
 	}
 	.jump {
 		gap: 6px;
@@ -3006,23 +2989,6 @@ html:not(.js) :is(.chips, .summary, .toggle, .plan-badge) {
 	.light::after {
 		background: radial-gradient(110% 38% at 100% 44%, rgba(11, 116, 196, 0.14), transparent);
 	}
-}
-/* The page glow opens under the devices when its middle, marked by the <i>, comes into view */
-.aurora i {
-	position: absolute;
-	top: 60%;
-	left: 50%;
-	width: 1px;
-	height: 1px;
-}
-.js .aurora {
-	transition:
-		opacity 1.4s var(--out) 0.25s,
-		scale 1.8s var(--out) 0.25s;
-}
-.js .aurora:not(.is-live) {
-	opacity: 0;
-	scale: 1 0.5;
 }
 /* In the contact panel the colours light up one after the other, each time it comes into view */
 .js .contact-glow i {
