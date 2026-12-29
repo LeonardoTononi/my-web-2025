@@ -1,4 +1,5 @@
 <script>
+	import { paths as prices } from '$lib/pricing.js';
 	import { email } from '$lib/email.svelte.js';
 
 	/**
@@ -17,6 +18,11 @@
 		<nav class="nav-links" aria-label={copy.nav.label}>
 			<span class="nav-ind" aria-hidden="true"></span>
 			<a href="{home}#work" data-s="work">{copy.nav.work}</a>
+			<a
+				href={prices[lang]}
+				data-s="prices"
+				aria-current={paths[lang] === prices[lang] ? 'page' : undefined}>{copy.nav.prices}</a
+			>
 			<a href="{home}#ai" data-s="ai">AI</a>
 			<a href="{home}#story" data-s="story">{copy.nav.story}</a>
 			<a href="#contact" data-s="contact">{copy.nav.contact}</a>

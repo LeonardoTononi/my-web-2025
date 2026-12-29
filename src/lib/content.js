@@ -18,6 +18,7 @@ export const content = {
 			write: 'Scrivimi',
 			label: 'Principale',
 			work: 'Lavori',
+			prices: 'Prezzi',
 			story: 'Storia',
 			contact: 'Contatti'
 		},
@@ -151,6 +152,7 @@ export const content = {
 			write: 'Email me',
 			label: 'Main',
 			work: 'Work',
+			prices: 'Prices',
 			story: 'Story',
 			contact: 'Contact'
 		},

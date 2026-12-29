@@ -4,21 +4,20 @@
 	import { content } from '$lib/content.js';
 	import { email, revealEmail } from '$lib/email.svelte.js';
 	import { startReveal } from '$lib/motion.js';
-	import { agencyRates, euro, percent, plans } from '$lib/prices.js';
+	import { agencyCommission, euro, percent, plans } from '$lib/prices.js';
+	import { pricing } from '$lib/pricing.js';
 	import Seo from './seo.svelte';
 	import Navbar from './navbar.svelte';
 	import Contact from './cta.svelte';
 	import Footer from './footer.svelte';
 	import Icon from './icon.svelte';
+	import PlanCard from './plan-card.svelte';
 
 	/** @type {{ lang: import('$lib/content.js').Lang }} */
 	let { lang } = $props();
 	const copy = $derived(content[lang]);
 	const t = $derived(agencies[lang]);
-	const ways = $derived([
-		{ ...t.ways.refer, rate: agencyRates.commission },
-		{ ...t.ways.resell, rate: 100 - agencyRates.discount }
-	]);
+	const names = $derived(pricing[lang].plans);
 
 	onMount(() => {
 		revealEmail();
@@ -42,21 +41,26 @@
 	<section class="wrap study-block">
 		<div class="study-text" data-r><h2>{t.ways.title}</h2></div>
 		<div class="ways">
-			{#each ways as way}
-				<div class="way" data-r>
-					<h3>{way.title}</h3>
-					<p>{way.text}</p>
-					<h4>{way.label}</h4>
-					<dl>
-						{#each plans as plan, i}
-							<div>
-								<dt>{t.offer.plans[i].name}</dt>
-								<dd>{euro(percent(plan.setup, way.rate), lang)}</dd>
-							</div>
-						{/each}
-					</dl>
-				</div>
-			{/each}
+			<div class="way" data-r>
+				<h3>{t.ways.refer.title}</h3>
+				<p>{t.ways.refer.text}</p>
+				<h4>{t.ways.refer.label}</h4>
+				<dl>
+					{#each plans as plan, i}
+						<div>
+							<dt>{names[i].name}</dt>
+							<dd>{euro(percent(plan.setup, agencyCommission), lang)}</dd>
+						</div>
+					{/each}
+				</dl>
+			</div>
+			<div class="way" data-r>
+				<h3>{t.ways.resell.title}</h3>
+				<p>{t.ways.resell.text}</p>
+				<h4>{t.ways.resell.label}</h4>
+				<p>{t.ways.resell.note}</p>
+				<a class="btn btn-ghost" href={email.href}><Icon name="mail" />{copy.nav.write}</a>
+			</div>
 		</div>
 	</section>
 
@@ -64,14 +68,7 @@
 		<div class="study-text" data-r><h2>{t.offer.title}</h2></div>
 		<div class="plans">
 			{#each plans as plan, i}
-				<article class="plan plan-{plan.id}" data-r>
-					<h3>{t.offer.plans[i].name}</h3>
-					<p class="plan-price">{euro(plan.setup, lang)} <small>{t.offer.once}</small></p>
-					<p class="plan-month">+ {euro(plan.month, lang)} {t.offer.month}</p>
-					<ul>
-						{#each t.offer.plans[i].list as item}<li><Icon name="check" />{item}</li>{/each}
-					</ul>
-				</article>
+				<PlanCard {plan} index={i} {lang} />
 			{/each}
 		</div>
 		<p class="plans-note">{t.offer.note}</p>

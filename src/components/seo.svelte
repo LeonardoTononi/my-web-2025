@@ -1,13 +1,14 @@
 <script>
 	import { content, instagram, linkedin, siteUrl } from '$lib/content.js';
 
-	/** @type {{ copy: import('$lib/content.js').Copy; lang: import('$lib/content.js').Lang; paths?: { it: string; en: string }; title?: string; description?: string }} */
+	/** @type {{ copy: import('$lib/content.js').Copy; lang: import('$lib/content.js').Lang; paths?: { it: string; en: string }; title?: string; description?: string; graph?: object[] }} */
 	let {
 		copy,
 		lang,
 		paths = { it: content.it.path, en: content.en.path },
 		title = copy.title,
-		description = copy.description
+		description = copy.description,
+		graph = []
 	} = $props();
 
 	const url = $derived(siteUrl + paths[lang]);
@@ -32,7 +33,8 @@
 					description: copy.description,
 					inLanguage: lang,
 					publisher: { '@id': `${siteUrl}/#person` }
-				}
+				},
+				...graph
 			]
 		})
 	);

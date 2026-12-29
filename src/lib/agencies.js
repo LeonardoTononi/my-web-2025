@@ -1,15 +1,13 @@
-import { agencyRates } from './prices.js';
+import { agencyCommission as commission } from './prices.js';
 
 export const paths = { it: '/agenzie/', en: '/en/agencies/' };
 /** Same terms as the page, in Italian. When a price or a rule changes, the file has to be made again. */
 export const pdf = '/leonardo-tononi-agenzie.pdf';
 
-const { commission, discount } = agencyRates;
-
 export const agencies = {
 	it: {
 		title: 'Collaborazioni con agenzie: siti per i vostri clienti | Leonardo Tononi',
-		description: `Siti web per i clienti della vostra agenzia: ${commission}% di commissione se me li presentate, ${discount}% di sconto se li rivendete voi.`,
+		description: `Siti web per i clienti della vostra agenzia: ${commission}% di commissione se me li presentate, condizioni su richiesta se li rivendete voi.`,
 		teaser: {
 			title: 'Sei un’agenzia? Collaboriamo.',
 			text: 'Se un tuo cliente ha bisogno di un sito, lo faccio io. Puoi presentarmelo e ricevere una commissione, oppure rivenderlo tu.',
@@ -27,35 +25,13 @@ export const agencies = {
 			},
 			resell: {
 				title: 'Lo rivendete voi',
-				text: `Seguite voi il cliente e decidete il prezzo finale. Io vi fatturo il sito con il ${discount}% di sconto.`,
-				label: 'Quanto lo pagate a me'
+				text: 'Seguite voi il cliente e decidete il prezzo finale. Io faccio il sito e lo fatturo a voi.',
+				label: 'Condizioni su richiesta',
+				note: 'Scrivetemi quanti siti pensate di proporre e vi mando le condizioni.'
 			}
 		},
 		offer: {
 			title: 'Cosa potete proporre',
-			once: 'una volta',
-			month: 'al mese',
-			plans: [
-				{ name: 'Una pagina', list: ['Una pagina, in una lingua', '4 piccole modifiche all’anno'] },
-				{
-					name: 'Cinque pagine',
-					list: [
-						'Fino a 5 pagine, in una lingua',
-						'Menu, listino, vetrina o prenotazioni: uno a scelta',
-						'Scheda Google sistemata',
-						'1 piccola modifica al mese'
-					]
-				},
-				{
-					name: 'Dieci pagine',
-					list: [
-						'Fino a 10 pagine, fino a 3 lingue',
-						'Menu, listino, vetrina o prenotazioni: due a scelta',
-						'Scheda Google sistemata',
-						'2 piccole modifiche al mese e report'
-					]
-				}
-			],
 			note: 'Sempre compresi: testi (del cliente, o preparati con l’AI e approvati da lui), WhatsApp, mappa e orari, hosting, backup, riparazione dei guasti e assistenza. Prezzi IVA esclusa, se dovuta. Hotel, B&B e negozi online hanno prezzi a parte: chiedetemi.'
 		},
 		rules: {
@@ -67,7 +43,7 @@ export const agencies = {
 				},
 				{
 					title: 'Canone',
-					text: 'Dura almeno 12 mesi ed è a prezzo pieno: commissione e sconto valgono solo sul sito.'
+					text: 'Dura almeno 12 mesi ed è a prezzo pieno: la commissione vale solo sul sito.'
 				},
 				{
 					title: 'Correzioni',
@@ -86,7 +62,7 @@ export const agencies = {
 	},
 	en: {
 		title: 'Working with agencies: websites for your clients | Leonardo Tononi',
-		description: `Websites for your agency’s clients: ${commission}% commission if you introduce them to me, ${discount}% off if you resell.`,
+		description: `Websites for your agency’s clients: ${commission}% commission if you introduce them to me, terms on request if you resell.`,
 		teaser: {
 			title: 'Are you an agency? Let’s work together.',
 			text: 'If a client of yours needs a website, I’ll build it. You can introduce them and earn a commission, or resell it yourself.',
@@ -104,35 +80,13 @@ export const agencies = {
 			},
 			resell: {
 				title: 'You resell it',
-				text: `You look after the client and set the final price. I invoice you for the website at ${discount}% off.`,
-				label: 'What you pay me'
+				text: 'You look after the client and set the final price. I build the website and invoice you.',
+				label: 'Terms on request',
+				note: 'Tell me how many websites you expect to offer and I’ll send you the terms.'
 			}
 		},
 		offer: {
 			title: 'What you can offer',
-			once: 'one-off',
-			month: 'a month',
-			plans: [
-				{ name: 'One page', list: ['One page, in one language', '4 small edits a year'] },
-				{
-					name: 'Five pages',
-					list: [
-						'Up to 5 pages, in one language',
-						'Menu, price list, showcase or bookings: choose one',
-						'Google Business Profile set up properly',
-						'1 small edit a month'
-					]
-				},
-				{
-					name: 'Ten pages',
-					list: [
-						'Up to 10 pages, up to 3 languages',
-						'Menu, price list, showcase or bookings: choose two',
-						'Google Business Profile set up properly',
-						'2 small edits a month and a report'
-					]
-				}
-			],
 			note: 'Always included: copy (the client’s own, or prepared with AI and approved by them), WhatsApp, map and opening hours, hosting, backups, fixes and support. Prices exclude VAT, where due. Hotels, B&Bs and online shops are priced separately: ask me.'
 		},
 		rules: {
@@ -144,7 +98,7 @@ export const agencies = {
 				},
 				{
 					title: 'Monthly fee',
-					text: 'It runs for at least 12 months at full price: commission and discount only apply to the website.'
+					text: 'It runs for at least 12 months at full price: the commission only applies to the website.'
 				},
 				{
 					title: 'Revisions',

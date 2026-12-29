@@ -338,6 +338,7 @@ h4 {
 	transition: color 0.2s;
 }
 .nav-links a:hover,
+.nav-links a[aria-current],
 .nav-links a.is-active {
 	color: var(--ink);
 }
@@ -2628,5 +2629,248 @@ h2 {
 @media (max-width: 460px) {
 	.agency-cta .btn {
 		width: 100%;
+	}
+}
+.way .btn {
+	margin-top: 24px;
+}
+
+/* Prices: choose the business, read the total, then compare the plans */
+.picker {
+	padding-top: clamp(40px, 5vw, 64px);
+}
+.chips {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	text-align: center;
+}
+.chips legend {
+	margin: 0 auto 16px;
+	padding: 0;
+	font-weight: 600;
+}
+.chips > div {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+}
+.chips label {
+	position: relative;
+}
+.chips input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.chips span,
+.chips a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	padding: 9px 18px;
+	border-radius: 999px;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.2;
+	box-shadow:
+		inset 0 0 0 1px var(--line),
+		var(--sh-sm);
+}
+.chips input:hover + span,
+.chips a:hover {
+	box-shadow:
+		inset 0 0 0 1px rgba(11, 13, 18, 0.24),
+		var(--sh-sm);
+}
+.chips input:checked + span {
+	background: var(--ink);
+	color: #fff;
+}
+.chips input:focus-visible + span {
+	outline: 3px solid var(--lake);
+	outline-offset: 3px;
+}
+.summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px 48px;
+	margin-top: 28px;
+	padding: clamp(24px, 3vw, 40px);
+	border-radius: 32px;
+	background: linear-gradient(150deg, #eaf6fb, #eef0fe 60%, #fdf1ec);
+}
+.summary h2 {
+	font-size: clamp(23px, 2.2vw, 30px);
+	line-height: 1.12;
+}
+.summary p {
+	max-width: 36em;
+	margin-top: 10px;
+	color: var(--ink-2);
+	text-wrap: pretty;
+}
+.summary-price {
+	flex: none;
+	text-align: right;
+}
+.summary-price strong {
+	font: 600 clamp(38px, 3.8vw, 52px) / 1.05 var(--display);
+	letter-spacing: -0.035em;
+}
+.summary-price span {
+	display: block;
+	margin-top: 4px;
+	color: var(--ink-2);
+}
+.toggle {
+	display: flex;
+	width: fit-content;
+	margin: 32px auto 0;
+	padding: 4px;
+	border-radius: 999px;
+	background: rgba(11, 13, 18, 0.06);
+}
+.toggle button {
+	min-height: 44px;
+	padding: 10px 20px;
+	border-radius: 999px;
+	font-size: 16px;
+	font-weight: 560;
+	color: var(--ink-2);
+}
+.toggle button[aria-pressed='true'] {
+	background: #fff;
+	color: var(--ink);
+	box-shadow: var(--sh-sm);
+}
+.picker .plans {
+	margin-top: 28px;
+}
+.plan {
+	display: flex;
+	flex-direction: column;
+}
+.plan-badge {
+	align-self: flex-start;
+	margin-bottom: 14px;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.2);
+	font-size: 14px;
+	font-weight: 600;
+	visibility: hidden;
+}
+.plan-badge.is-on {
+	visibility: visible;
+}
+.plan-hook {
+	margin-top: 8px;
+}
+.plan .btn {
+	margin-top: auto;
+}
+.plan ul:not(:last-child) {
+	margin-bottom: 28px;
+}
+.plan :focus-visible {
+	outline-color: #fff;
+}
+.included {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 28px;
+	margin-top: 10px;
+}
+.included li {
+	display: flex;
+	gap: 9px;
+}
+.included svg {
+	flex: none;
+	margin-top: 4px;
+}
+.extras dl {
+	margin: 0;
+}
+.extras dl div {
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 13px 0;
+	border-bottom: 1px solid var(--line);
+}
+.extras dd {
+	flex: none;
+	margin: 0;
+	font-weight: 600;
+}
+.study-text .plans-note {
+	font-size: 16px;
+	margin-top: 20px;
+}
+.faq details {
+	border-bottom: 1px solid var(--line);
+}
+.faq summary {
+	min-height: 44px;
+	padding: 14px 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+.study-block.study-text .faq p {
+	margin: 0 0 18px;
+	font-size: 17px;
+}
+@media (max-width: 1000px) {
+	.included,
+	.extras,
+	.faq {
+		margin-top: 28px;
+	}
+}
+@media (max-width: 860px) {
+	.plan-badge:not(.is-on) {
+		display: none;
+	}
+}
+@media (max-width: 760px) {
+	.summary {
+		flex-direction: column;
+		align-items: flex-start;
+		border-radius: 28px;
+	}
+	.summary-price {
+		text-align: left;
+	}
+	.chips span,
+	.chips a {
+		padding-inline: 15px;
+		font-size: 15px;
+	}
+}
+@media (max-width: 460px) {
+	.nav-links a {
+		padding-inline: 13px;
+	}
+	.included {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (max-width: 380px) {
+	.nav-links a {
+		padding-inline: 9px;
+		font-size: 14px;
+	}
+	.toggle button {
+		padding-inline: 16px;
 	}
 }

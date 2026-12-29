@@ -10,6 +10,8 @@
 - [Hotel Vittoria case study](https://www.leonardotononi.com/en/work/hotel-vittoria/): the website before, what changed and why
 - [Joaquina Trainer, caso di studio](https://www.leonardotononi.com/lavori/joaquina/): il sito costruito da zero, le pagine per ricerca e AI, i testi con la sua voce
 - [Joaquina Trainer case study](https://www.leonardotononi.com/en/work/joaquina/): the website built from scratch, pages for search and AI, copy in her voice
+- [Prezzi](https://www.leonardotononi.com/prezzi/): tre piani per piccole attività, canone, extra e condizioni
+- [Prices](https://www.leonardotononi.com/en/pricing/): three plans for small businesses, monthly fee, extras and terms
 - [Collaborazioni con agenzie](https://www.leonardotononi.com/agenzie/): siti per i clienti delle agenzie, commissioni, prezzi e regole
 - [Working with agencies](https://www.leonardotononi.com/en/agencies/): websites for agencies' clients, commissions, prices and rules
 

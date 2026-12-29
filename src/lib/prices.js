@@ -1,12 +1,45 @@
-/** Single source for the public prices, in euro. `setup` is paid once, `month` every month. */
+/**
+ * Single source for the public prices, in euro: pages, email drafts and structured data read them here.
+ * `setup` is paid once, `month` every month.
+ */
 export const plans = [
 	{ id: 'one', setup: 450, month: 19 },
 	{ id: 'five', setup: 790, month: 29 },
 	{ id: 'ten', setup: 1290, month: 49 }
 ];
 
-/** What an agency gets on `setup`; the monthly fee is never discounted. */
-export const agencyRates = { commission: 15, discount: 20 };
+const feature = 150;
+
+/** `extra` is added to the plan's setup. Names and reasons are in pricing.js, in the same order. */
+export const activities = [
+	{ plan: 'one', extra: 0 },
+	{ plan: 'one', extra: feature },
+	{ plan: 'five', extra: 0 },
+	{ plan: 'five', extra: 0 },
+	{ plan: 'five', extra: 0 },
+	{ plan: 'five', extra: 0 },
+	{ plan: 'ten', extra: 0 },
+	{ plan: 'ten', extra: 0 }
+];
+
+/** Same order as `extras` in pricing.js. `from` marks a starting price. */
+export const extras = [
+	{ price: 90 },
+	{ price: 150 },
+	{ price: 250 },
+	{ price: feature },
+	{ price: 120 },
+	{ price: 60 },
+	{ price: 50, from: true }
+];
+
+export const shop = { setup: 2490, month: 69 };
+
+/** Paying a year in advance costs 11 months. */
+export const yearly = (/** @type {number} */ month) => month * 11;
+
+/** What an agency earns on `setup` when it introduces a client, in percent. */
+export const agencyCommission = 15;
 
 /** @param {number} amount @param {number} rate */
 export const percent = (amount, rate) => Math.round(amount * rate) / 100;
