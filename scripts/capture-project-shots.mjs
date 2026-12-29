@@ -48,13 +48,6 @@ const leftMargin = {
 
 // Shots of an inner section: the heading to look for, how far above it the picture starts, and an optional window size and crop.
 const sections = {
-	// The steps are on the left: on phones the phone frame covers the right side of the picture.
-	'joaquina-desktop': {
-		heading: /^Cómo funciona$/,
-		above: 100,
-		hide: 'a[href*="wa.me"], a[href*="whatsapp"] { visibility: hidden !important; }',
-		clip: { x: 96, y: 0, width: 1248, height: 780 }
-	},
 	'bernardita-desktop': { heading: /^How I can support you$/, above: 120 },
 	'santandrea-desktop': { heading: /^Azalea$/, above: 335 },
 	// In the small cards the phone covers the bottom left: a wider window leaves an empty margin there.
