@@ -2889,21 +2889,29 @@ h2 {
 		gap: 28px;
 	}
 }
+.plans-hotel {
+	display: none;
+}
+/* Phones: straight to the plans, without the choice of business and its summary */
 @media (max-width: 760px) {
-	.summary-text {
-		flex-direction: column;
-		align-items: stretch;
+	.chips,
+	.summary,
+	.picker .plan-badge {
+		display: none;
 	}
-	.summary {
-		border-radius: 28px;
+	.toggle {
+		margin-top: 0;
 	}
-	.summary-price {
-		text-align: left;
+	.plans-hotel {
+		display: block;
 	}
-	.chips span,
-	.chips a {
-		padding-inline: 15px;
-		font-size: 15px;
+	.plans-hotel a {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 44px;
+		font-weight: 600;
+		color: var(--ink);
 	}
 }
 @media (max-width: 460px) {

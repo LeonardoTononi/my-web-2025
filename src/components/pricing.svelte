@@ -23,6 +23,9 @@
 	let chosen = $state(2);
 	let byYear = $state(false);
 
+	// Phones show the plans only: no business is chosen, so none is suggested or written in the email
+	let phone = $state(false);
+
 	const activity = $derived(activities[chosen]);
 	const chosenPlan = $derived(plans.find((p) => p.id === activity.plan) ?? plans[0]);
 	const setup = $derived(chosenPlan.setup + activity.extra);
@@ -39,13 +42,13 @@
 	function mailto(i) {
 		if (!email.address) return email.href;
 		const plan = plans[i];
-		const mine = plan.id === activity.plan;
+		const mine = !phone && plan.id === activity.plan;
 		const offer = mine ? t.activities[chosen].offer : t.plans[i].name;
 		const price = euro(mine ? setup : plan.setup, lang);
 		const body = [
 			t.mail.hello,
 			'',
-			`${t.mail.activity} ${t.activities[chosen].name}`,
+			`${t.mail.activity} ${phone ? '' : t.activities[chosen].name}`,
 			`${t.mail.offer} ${offer} (${price} + ${fee(plan.month)})`,
 			...t.mail.blanks.map((line) => line + ' ')
 		].join('\r\n');
@@ -81,7 +84,15 @@
 
 	onMount(() => {
 		revealEmail();
-		return startReveal();
+		const query = matchMedia('(max-width: 760px)');
+		const update = () => (phone = query.matches);
+		update();
+		query.addEventListener('change', update);
+		const stop = startReveal();
+		return () => {
+			query.removeEventListener('change', update);
+			stop();
+		};
 	});
 </script>
 
@@ -147,7 +158,7 @@
 					{lang}
 					fee={fee(plan.month)}
 					hook
-					badge={plan.id === activity.plan ? t.yours : ''}
+					badge={!phone && plan.id === activity.plan ? t.yours : ''}
 				>
 					<a
 						class="btn btn-white"
@@ -160,6 +171,9 @@
 			{/each}
 		</div>
 		<p class="plans-note">{t.note}</p>
+		<p class="plans-note plans-hotel">
+			<a href={hotelUrl} target="_blank" rel="noopener">{t.hotelNote}<Icon name="arrow" /></a>
+		</p>
 	</section>
 
 	<section class="wrap study-block study-text" data-r>

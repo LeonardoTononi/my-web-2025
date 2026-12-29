@@ -16,6 +16,7 @@ export const pricing = {
 		lede: 'Il sito si paga una volta. Hosting e manutenzione si pagano ogni mese.',
 		choose: 'Che attività hai?',
 		hotel: 'Hotel o B&B',
+		hotelNote: 'Hai un hotel o un B&B? Guarda qui',
 		activities: [
 			{
 				name: 'Artigiano',
@@ -170,6 +171,7 @@ export const pricing = {
 		lede: 'You pay for the website once. Hosting and maintenance are paid every month.',
 		choose: 'What kind of business do you run?',
 		hotel: 'Hotel or B&B',
+		hotelNote: 'Do you run a hotel or B&B? Look here',
 		activities: [
 			{
 				name: 'Tradesperson',
