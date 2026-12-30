@@ -3,7 +3,7 @@
  * `setup` is paid once, `month` every month.
  */
 export const plans = [
-	{ id: 'one', setup: 450, month: 19 },
+	{ id: 'one', setup: 199, month: 19 },
 	{ id: 'five', setup: 790, month: 29 },
 	{ id: 'ten', setup: 1290, month: 49 }
 ];
